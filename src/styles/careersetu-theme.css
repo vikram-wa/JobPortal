@@ -1,0 +1,4629 @@
+/* ============================================================================
+   CAREERSETU — REFERENCE-MATCHED BRIGHT BLUE & WHITE DESIGN SYSTEM
+   Palette:
+     Primary Blue:       #2563EB
+     Royal Blue:         #1D4ED8 / #1E40AF
+     Secondary Blue:     #3B82F6
+     Sky Blue:           #60A5FA
+     Light Blue Bg:      #F4F8FF
+     Cyan Accent:        #22D3EE
+     White Cards:        #FFFFFF
+     Main Text:          #172554
+     Secondary Text:     #64748B
+     Success Green:      #16A34A
+   ============================================================================ */
+
+:root {
+  --cs-primary: #2563eb;
+  --cs-primary-hover: #1d4ed8;
+  --cs-royal: #1e40af;
+  --cs-secondary: #3b82f6;
+  --cs-sky: #60a5fa;
+  --cs-cyan: #22d3ee;
+  --cs-bg-soft: #f4f8ff;
+  --cs-bg-tint: #eaf2ff;
+  --cs-surface: #ffffff;
+  --cs-text-main: #172554;
+  --cs-text-muted: #64748b;
+  --cs-success: #16a34a;
+  --cs-border: #dbeafe;
+  --cs-border-strong: #bfdbfe;
+  --cs-shadow-sm: 0 4px 14px -4px rgba(37, 99, 235, 0.1);
+  --cs-shadow-md: 0 12px 30px -10px rgba(37, 99, 235, 0.16);
+  --cs-shadow-lg: 0 22px 48px -16px rgba(37, 99, 235, 0.22);
+
+  --emerald-950: #172554;
+  --emerald-900: #1e40af;
+  --emerald-800: #1d4ed8;
+  --emerald-700: #2563eb;
+  --emerald-600: #2563eb;
+  --emerald-500: #3b82f6;
+  --emerald-300: #60a5fa;
+  --emerald-200: #bfdbfe;
+  --emerald-100: #dbeafe;
+  --emerald-50: #f4f8ff;
+  --slate-950: #172554;
+  --slate-900: #172554;
+  --slate-800: #1e3a8a;
+  --slate-700: #334155;
+  --slate-600: #475569;
+  --slate-500: #64748b;
+  --slate-200: #dbeafe;
+  --slate-100: #eff6ff;
+  --slate-50: #f4f8ff;
+}
+
+body {
+  background: linear-gradient(180deg, #eaf3ff 0%, #f4f8ff 45%, #eef5ff 100%);
+  color: var(--cs-text-main);
+}
+
+.cs-scroll-progress {
+  background: linear-gradient(90deg, var(--cs-primary), var(--cs-sky), var(--cs-cyan));
+  height: 3px;
+}
+
+/* ============================================================================
+   1. STARTUP SPLASH (MULTI-COLOR AMBIENT MESH & DECORATED LOADER)
+   ============================================================================ */
+.splash-overlay,
+.splash-screen {
+  background:
+    radial-gradient(520px circle at 14% 18%, rgba(37, 99, 235, 0.16), transparent 60%),
+    radial-gradient(480px circle at 86% 20%, rgba(139, 92, 246, 0.16), transparent 58%),
+    radial-gradient(520px circle at 82% 82%, rgba(16, 185, 129, 0.15), transparent 60%),
+    radial-gradient(460px circle at 18% 84%, rgba(245, 158, 11, 0.14), transparent 58%),
+    linear-gradient(135deg, #f8faff 0%, #ffffff 50%, #f0fdf9 100%) !important;
+  color: var(--cs-text-main) !important;
+}
+
+.splash-logo-ring,
+.splash-emblem {
+  box-shadow:
+    0 0 0 6px rgba(37, 99, 235, 0.1),
+    0 0 36px rgba(6, 182, 212, 0.22),
+    0 18px 40px -12px rgba(139, 92, 246, 0.25) !important;
+}
+
+.splash-brand-name {
+  color: var(--cs-text-main) !important;
+}
+
+.splash-brand-name span {
+  background: linear-gradient(135deg, #2563eb 0%, #06b6d4 38%, #10b981 72%, #8b5cf6 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: var(--cs-primary) !important;
+}
+
+.splash-tagline,
+.splash-substatus {
+  color: #475569 !important;
+}
+
+.splash-status-pill {
+  background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 55%, #ecfdf5 100%) !important;
+  border: 1px solid rgba(59, 130, 246, 0.3) !important;
+  color: #1d4ed8 !important;
+  box-shadow:
+    0 8px 22px -10px rgba(37, 99, 235, 0.28),
+    0 2px 10px -4px rgba(16, 185, 129, 0.2) !important;
+}
+
+.splash-progress-track {
+  background: linear-gradient(90deg, #dbeafe 0%, #d1fae5 50%, #ede9fe 100%) !important;
+  height: 5px !important;
+  border-radius: 999px !important;
+}
+
+.splash-progress-fill {
+  background: linear-gradient(90deg, #2563eb 0%, #06b6d4 28%, #10b981 55%, #f59e0b 78%, #8b5cf6 100%) !important;
+  border-radius: 999px !important;
+  box-shadow: 0 0 12px rgba(37, 99, 235, 0.35) !important;
+}
+
+/* ============================================================================
+   2. HEADER & GLASSMORPHIC NAVBAR
+   ============================================================================ */
+.navbar {
+  background-color: rgba(255, 255, 255, 0.94) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(191, 219, 254, 0.9) !important;
+  box-shadow: 0 4px 24px -8px rgba(37, 99, 235, 0.12) !important;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.navbar.is-scrolled {
+  background-color: rgba(255, 255, 255, 0.98) !important;
+  box-shadow: 0 10px 30px -12px rgba(37, 99, 235, 0.18) !important;
+}
+
+.brand-title {
+  color: var(--cs-text-main) !important;
+}
+
+.brand-title.text-white {
+  color: #ffffff !important;
+}
+
+.brand-title .text-amber {
+  color: var(--cs-primary) !important;
+}
+
+.brand-title.text-white .text-amber {
+  color: #7dd3fc !important;
+}
+
+.brand-tagline {
+  color: var(--cs-secondary) !important;
+  letter-spacing: 0.12em;
+}
+
+.brand-tagline.text-emerald-light {
+  color: #bfdbfe !important;
+}
+
+.brand-logo-icon-outer {
+  background: linear-gradient(135deg, var(--cs-primary), var(--cs-cyan)) !important;
+  box-shadow: 0 6px 16px -4px rgba(37, 99, 235, 0.35);
+}
+
+.navbar-link,
+.navbar-link-btn {
+  color: var(--cs-text-main) !important;
+  font-weight: 600;
+}
+
+.navbar-link:hover,
+.navbar-link-btn:hover {
+  color: var(--cs-primary) !important;
+}
+
+.navbar-link::after {
+  background: linear-gradient(90deg, var(--cs-primary), var(--cs-cyan)) !important;
+}
+
+.btn-nav-post-job {
+  background: linear-gradient(135deg, var(--cs-primary), var(--cs-secondary)) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(37, 99, 235, 0.2) !important;
+  box-shadow: 0 6px 18px -6px rgba(37, 99, 235, 0.45);
+}
+
+.btn-nav-post-job:hover {
+  background: linear-gradient(135deg, #1d4ed8, var(--cs-primary)) !important;
+}
+
+.btn-lang {
+  background-color: var(--cs-bg-soft) !important;
+  border: 1px solid var(--cs-border-strong) !important;
+  color: var(--cs-text-main) !important;
+}
+
+.btn-lang:hover {
+  background-color: #eff6ff !important;
+  border-color: var(--cs-secondary) !important;
+}
+
+.btn-login {
+  background: linear-gradient(135deg, var(--cs-primary), var(--cs-secondary)) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--cs-primary) !important;
+  box-shadow: 0 6px 16px -6px rgba(37, 99, 235, 0.45);
+}
+
+.btn-login:hover {
+  background: linear-gradient(135deg, #1d4ed8, var(--cs-primary)) !important;
+  color: #ffffff !important;
+}
+
+.mobile-nav-drawer {
+  background-color: #ffffff !important;
+  border-top: 1px solid var(--cs-border) !important;
+  box-shadow: var(--cs-shadow-md);
+}
+
+.mobile-nav-link {
+  color: var(--cs-text-main) !important;
+}
+
+.mobile-nav-link:hover {
+  background-color: var(--cs-bg-soft) !important;
+  color: var(--cs-primary) !important;
+}
+
+.mobile-nav-cta {
+  background: linear-gradient(135deg, var(--cs-primary), var(--cs-secondary)) !important;
+  color: #ffffff !important;
+}
+
+/* ============================================================================
+   3. HERO SECTION (PRESERVES VIDEO & SLIDER, LIGHT BLUE / WHITE VEIL)
+   ============================================================================ */
+.hero-section {
+  background-color: var(--cs-bg-soft) !important;
+  min-height: calc(100svh - 80px);
+  padding: 56px 16px 96px;
+}
+
+.hero-overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(244, 248, 255, 0.92) 0%,
+    rgba(255, 255, 255, 0.82) 48%,
+    rgba(224, 242, 254, 0.46) 100%
+  ) !important;
+}
+
+.hero-orb-1 {
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.24), transparent 70%) !important;
+}
+
+.hero-orb-2 {
+  background: radial-gradient(circle, rgba(96, 165, 250, 0.24), transparent 70%) !important;
+}
+
+.hero-orb-3 {
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.16), transparent 70%) !important;
+}
+
+.hero-pill-badge {
+  background-color: #ffffff !important;
+  border: 1px solid #bbf7d0 !important;
+  color: var(--cs-text-main) !important;
+  box-shadow: var(--cs-shadow-sm);
+}
+
+.hero-pill-badge svg {
+  color: var(--cs-success) !important;
+}
+
+.hero-headline {
+  color: var(--cs-text-main) !important;
+  text-shadow: 0 2px 16px rgba(255, 255, 255, 0.9) !important;
+}
+
+.hero-subtitle {
+  color: #334155 !important;
+  text-shadow: none !important;
+  font-weight: 500;
+}
+
+.hero-search-bar {
+  background-color: #ffffff !important;
+  border: 1.5px solid var(--cs-border-strong) !important;
+  box-shadow: var(--cs-shadow-lg) !important;
+  border-radius: 18px !important;
+}
+
+.hero-search-bar:focus-within {
+  border-color: var(--cs-primary) !important;
+  box-shadow: 0 20px 44px -12px rgba(37, 99, 235, 0.25), 0 0 0 3px rgba(34, 211, 238, 0.25) !important;
+}
+
+.hero-input {
+  color: var(--cs-text-main) !important;
+}
+
+.hero-input::placeholder {
+  color: var(--cs-text-muted) !important;
+}
+
+.btn-hero-city-search {
+  background-color: var(--cs-bg-soft) !important;
+  color: var(--cs-primary) !important;
+  border: 1px solid var(--cs-border-strong) !important;
+}
+
+.btn-hero-city-search:hover {
+  background-color: var(--cs-primary) !important;
+  color: #ffffff !important;
+}
+
+.btn-hero-search {
+  background: linear-gradient(135deg, var(--cs-primary), var(--cs-secondary)) !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.45);
+}
+
+.btn-hero-search:hover {
+  background: linear-gradient(135deg, #1d4ed8, var(--cs-primary)) !important;
+}
+
+.hero-chips-label {
+  color: var(--cs-text-main) !important;
+  font-weight: 700;
+}
+
+.hero-chip-btn {
+  background-color: rgba(255, 255, 255, 0.94) !important;
+  border: 1px solid var(--cs-border-strong) !important;
+  color: var(--cs-text-main) !important;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.08);
+}
+
+.hero-chip-btn:hover {
+  background-color: var(--cs-primary) !important;
+  border-color: var(--cs-primary) !important;
+  color: #ffffff !important;
+}
+
+.btn-hero-primary {
+  background: linear-gradient(135deg, var(--cs-primary), var(--cs-secondary)) !important;
+  border-color: var(--cs-primary) !important;
+  color: #ffffff !important;
+  box-shadow: 0 12px 26px -8px rgba(37, 99, 235, 0.45) !important;
+}
+
+.btn-hero-secondary {
+  background-color: #ffffff !important;
+  color: var(--cs-primary) !important;
+  border: 1.5px solid var(--cs-border-strong) !important;
+  box-shadow: var(--cs-shadow-sm);
+}
+
+.btn-hero-secondary:hover {
+  background-color: var(--cs-bg-soft) !important;
+  border-color: var(--cs-primary) !important;
+}
+
+/* ============================================================================
+   4. STATS BAR & ABOUT SECTION
+   ============================================================================ */
+.stats-card {
+  background-color: #ffffff !important;
+  border: 1px solid var(--cs-border-strong) !important;
+  box-shadow: var(--cs-shadow-lg) !important;
+}
+
+.stat-value {
+  color: var(--cs-primary) !important;
+}
+
+.stat-label {
+  color: var(--cs-text-muted) !important;
+}
+
+.about-section {
+  background-color: transparent !important;
+}
+
+.about-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f4f8ff 100%) !important;
+  border: 1px solid var(--cs-border-strong) !important;
+  box-shadow: var(--cs-shadow-md) !important;
+  color: var(--cs-text-main) !important;
+}
+
+.about-tag {
+  color: var(--cs-primary) !important;
+}
+
+.about-pill {
+  background-color: #eff6ff !important;
+  color: var(--cs-primary) !important;
+  border: 1px solid var(--cs-border-strong) !important;
+}
+
+.section-heading {
+  color: var(--cs-text-main) !important;
+}
+
+.about-desc {
+  color: var(--cs-text-muted) !important;
+}
+
+.about-glass-badge {
+  background: rgba(255, 255, 255, 0.96) !important;
+  color: var(--cs-text-main) !important;
+  border: 1px solid var(--cs-border-strong) !important;
+  box-shadow: var(--cs-shadow-md) !important;
+}
+
+.pillar-item,
+.trust-chip {
+  background-color: #ffffff !important;
+  border: 1px solid var(--cs-border) !important;
+  color: var(--cs-text-main) !important;
+}
+
+.pillar-icon-box {
+  background-color: #dbeafe !important;
+  color: var(--cs-primary) !important;
+}
+
+.aim-card,
+.mission-card {
+  background-color: #ffffff !important;
+  border: 1px solid var(--cs-border-strong) !important;
+  color: var(--cs-text-main) !important;
+  box-shadow: var(--cs-shadow-sm);
+}
+
+.aim-card .circle-icon,
+.mission-card .circle-icon {
+  background: linear-gradient(135deg, #eff6ff, #dbeafe) !important;
+  color: var(--cs-primary) !important;
+  border: 1px solid var(--cs-border-strong);
+}
+
+.aim-card .circle-icon svg,
+.mission-card .circle-icon svg {
+  color: var(--cs-primary) !important;
+}
+
+.card-sub-title {
+  color: var(--cs-text-main) !important;
+}
+
+.card-sub-desc {
+  color: var(--cs-text-muted) !important;
+}
+
+/* ============================================================================
+   5. SECTIONS, JOB CARDS, CATEGORIES & COMPANIES
+   ============================================================================ */
+.cs-featured-section,
+.cs-how-section,
+.cs-stories-section,
+.cs-employer-cta-section {
+  background-color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.cs-categories-section,
+.cs-hubs-section,
+.cs-faq-section,
+.jobs-section,
+.company-directory-section {
+  background-color: var(--cs-bg-soft) !important;
+}
+
+.cs-eyebrow-badge {
+  background-color: #eff6ff !important;
+  border: 1px solid var(--cs-border-strong) !important;
+  color: var(--cs-primary) !important;
+}
+
+.cs-section-title,
+.jobs-main-title {
+  color: var(--cs-text-main) !important;
+}
+
+.cs-section-sub,
+.jobs-sub-info {
+  color: var(--cs-text-muted) !important;
+}
+
+.cs-btn-outline-primary {
+  border-color: var(--cs-primary) !important;
+  color: var(--cs-primary) !important;
+}
+
+.cs-btn-outline-primary:hover {
+  background-color: var(--cs-primary) !important;
+  color: #ffffff !important;
+}
+
+/* Job Card */
+.job-card {
+  background-color: #ffffff !important;
+  border: 1px solid var(--cs-border) !important;
+  box-shadow: var(--cs-shadow-sm) !important;
+  border-radius: 20px !important;
+}
+
+.job-card:hover {
+  border-color: var(--cs-sky) !important;
+  box-shadow: var(--cs-shadow-md) !important;
+}
+
+.job-title {
+  color: var(--cs-text-main) !important;
+}
+
+.job-company-name {
+  color: var(--cs-text-main) !important;
+}
+
+.job-company-sub {
+  color: var(--cs-text-muted) !important;
+}
+
+.job-company-avatar {
+  background: linear-gradient(135deg, var(--cs-primary), var(--cs-secondary)) !important;
+  color: #ffffff !important;
+}
+
+.job-verified-badge {
+  background-color: #dcfce7 !important;
+  color: var(--cs-success) !important;
+  border: 1px solid #bbf7d0 !important;
+}
+
+.job-highlights-box {
+  background-color: var(--cs-bg-soft) !important;
+  border: 1px solid var(--cs-border) !important;
+}
+
+.job-salary-amount {
+  color: var(--cs-primary) !important;
+}
+
+.btn-apply {
+  background: linear-gradient(135deg, var(--cs-primary), var(--cs-secondary)) !important;
+  color: #ffffff !important;
+}
+
+.btn-apply:hover:not(:disabled) {
+  background: linear-gradient(135deg, #1d4ed8, var(--cs-primary)) !important;
+}
+
+.btn-apply.applied {
+  background: var(--cs-success) !important;
+  color: #ffffff !important;
+}
+
+/* Category Cards (Pastel Icon Tiles like Reference Image) */
+.cs-cat-card {
+  background-color: #ffffff !important;
+  border: 1px solid var(--cs-border) !important;
+  box-shadow: var(--cs-shadow-sm) !important;
+}
+
+.cs-cat-card:hover,
+.cs-cat-card.is-selected {
+  border-color: var(--cs-primary) !important;
+  box-shadow: var(--cs-shadow-md) !important;
+}
+
+.cs-cat-title {
+  color: var(--cs-text-main) !important;
+}
+
+.cs-cat-count-pill {
+  background-color: #eff6ff !important;
+  color: var(--cs-primary) !important;
+  border: 1px solid var(--cs-border-strong) !important;
+}
+
+.cs-cat-icon-box {
+  background: linear-gradient(135deg, #dbeafe, #e0f2fe) !important;
+  color: var(--cs-primary) !important;
+  border: 1px solid var(--cs-border-strong);
+}
+
+/* Company Cards */
+.company-card {
+  background-color: #ffffff !important;
+  border: 1px solid var(--cs-border) !important;
+  box-shadow: var(--cs-shadow-sm) !important;
+}
+
+.company-card:hover {
+  border-color: var(--cs-sky) !important;
+  box-shadow: var(--cs-shadow-md) !important;
+}
+
+.company-name {
+  color: var(--cs-text-main) !important;
+}
+
+/* How It Works */
+.cs-role-toggle {
+  background-color: var(--cs-bg-soft) !important;
+  border: 1px solid var(--cs-border-strong) !important;
+}
+
+.cs-role-active-pill {
+  background: linear-gradient(135deg, var(--cs-primary), var(--cs-secondary)) !important;
+}
+
+.cs-step-card {
+  background-color: #ffffff !important;
+  border: 1px solid var(--cs-border-strong) !important;
+  box-shadow: var(--cs-shadow-sm);
+  position: relative;
+}
+
+.cs-step-num {
+  background: linear-gradient(135deg, var(--cs-primary), var(--cs-secondary)) !important;
+  color: #ffffff !important;
+}
+
+.cs-step-icon {
+  background-color: #eff6ff !important;
+  color: var(--cs-primary) !important;
+  border: 1px solid var(--cs-border-strong) !important;
+}
+
+.cs-step-title {
+  color: var(--cs-text-main) !important;
+}
+
+.cs-step-desc {
+  color: var(--cs-text-muted) !important;
+}
+
+.cs-step-connector {
+  position: absolute;
+  top: 50%;
+  right: -22px;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background-color: #ffffff;
+  border: 1px solid var(--cs-border-strong);
+  color: var(--cs-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  box-shadow: var(--cs-shadow-sm);
+}
+
+@media (max-width: 900px) {
+  .cs-step-connector {
+    display: none;
+  }
+}
+
+/* Employer CTA Banner */
+.cs-employer-cta-box {
+  background: linear-gradient(120deg, #eff6ff 0%, #e0f2fe 55%, #f0f9ff 100%) !important;
+  border: 1.5px solid var(--cs-border-strong) !important;
+  color: var(--cs-text-main) !important;
+  box-shadow: var(--cs-shadow-md) !important;
+}
+
+.cs-employer-cta-badge {
+  color: var(--cs-primary) !important;
+  background-color: #ffffff;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--cs-border-strong);
+}
+
+.cs-employer-cta-title {
+  color: var(--cs-text-main) !important;
+}
+
+.cs-employer-cta-desc {
+  color: var(--cs-text-muted) !important;
+}
+
+.cs-employer-cta-btn {
+  background: linear-gradient(135deg, var(--cs-primary), var(--cs-secondary)) !important;
+  color: #ffffff !important;
+  box-shadow: 0 10px 22px -6px rgba(37, 99, 235, 0.45);
+}
+
+.cs-employer-cta-btn:hover {
+  background: linear-gradient(135deg, #1d4ed8, var(--cs-primary)) !important;
+}
+
+/* ============================================================================
+   6. FOOTER (ROYAL BLUE GRADIENT LIKE REFERENCE) + WHITE CONTACT ENQUIRY CARD
+   ============================================================================ */
+.footer {
+  background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #2563eb 100%) !important;
+  color: #ffffff !important;
+  border-top: 2px solid #60a5fa !important;
+  box-shadow: 0 -12px 32px -14px rgba(37, 99, 235, 0.35) !important;
+  margin-top: 12px !important;
+}
+
+.footer-main {
+  padding: 10px 24px 8px !important;
+}
+
+.footer-grid {
+  gap: 12px !important;
+}
+
+.footer-brand-wrap {
+  margin-bottom: 4px !important;
+}
+
+.footer-desc {
+  margin-bottom: 4px !important;
+  line-height: 1.3 !important;
+  font-size: 0.78rem !important;
+}
+
+.footer-heading {
+  margin-bottom: 4px !important;
+  padding-bottom: 2px !important;
+  font-size: 0.85rem !important;
+}
+
+.footer-list {
+  gap: 2px !important;
+}
+
+.footer-nav-link,
+.footer-nav-btn {
+  font-size: 0.78rem !important;
+  line-height: 1.35 !important;
+  padding: 1px 0 !important;
+}
+
+.footer-col:last-child {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  padding: 8px 10px !important;
+}
+
+.footer-alert-sub {
+  margin-bottom: 4px !important;
+  font-size: 0.76rem !important;
+}
+
+.footer-cities {
+  margin-top: 6px !important;
+  padding-top: 6px !important;
+}
+
+.footer::before {
+  background: linear-gradient(90deg, var(--cs-sky), var(--cs-cyan), #ffffff) !important;
+}
+
+.footer-desc,
+.footer-alert-sub,
+.footer-nav-link,
+.footer-nav-btn,
+.footer-helpline-item,
+.footer-helpline-item a {
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+
+.footer-nav-link:hover,
+.footer-nav-btn:hover,
+.footer-helpline-item a:hover {
+  color: #7dd3fc !important;
+}
+
+.footer-heading,
+.footer-cities-label {
+  color: #ffffff !important;
+}
+
+.footer-trust-badge {
+  background-color: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  color: #ffffff !important;
+}
+
+.whatsapp-input {
+  background-color: rgba(255, 255, 255, 0.96) !important;
+  color: var(--cs-text-main) !important;
+  border: 1px solid #bfdbfe !important;
+}
+
+.whatsapp-input::placeholder {
+  color: var(--cs-text-muted) !important;
+}
+
+.btn-whatsapp {
+  background-color: var(--cs-success) !important;
+  color: #ffffff !important;
+}
+
+.footer-city-pill {
+  background-color: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  color: #ffffff !important;
+}
+
+.footer-city-pill:hover {
+  background-color: #ffffff !important;
+  color: var(--cs-primary) !important;
+  border-color: #ffffff !important;
+}
+
+.footer-bottom {
+  background-color: rgba(15, 23, 42, 0.18) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.16) !important;
+  padding: 6px 24px !important;
+}
+
+.footer-bottom-right {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.footer-link-btn {
+  color: #bae6fd !important;
+}
+
+.scroll-top-btn {
+  background-color: #ffffff !important;
+  color: var(--cs-primary) !important;
+}
+
+/* Glassmorphic Quick Contact Enquiry Card inside Footer */
+.cs-footer-contact-box {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 12px;
+  padding: 8px 10px;
+  margin-top: 8px;
+  margin-bottom: 8px;
+  box-shadow: 0 10px 24px -10px rgba(15, 23, 42, 0.28);
+}
+
+.cs-footer-contact-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin-bottom: 5px;
+}
+
+.cs-footer-contact-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+
+.cs-contact-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 5px 9px;
+  border-radius: 7px;
+  font-size: 0.75rem;
+  background-color: rgba(255, 255, 255, 0.96);
+  color: var(--cs-text-main);
+  border: 1px solid rgba(191, 219, 254, 0.85);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.footer-alert-input,
+.footer-col:last-child input[type='tel'] {
+  padding: 6px 10px !important;
+  height: 32px !important;
+  font-size: 0.76rem !important;
+}
+
+.footer-alert-btn {
+  height: 32px !important;
+  padding: 0 12px !important;
+}
+
+.footer-cities-label {
+  margin-bottom: 4px !important;
+  font-size: 0.68rem !important;
+}
+
+.footer-city-pills {
+  gap: 4px !important;
+}
+
+.footer-city-pill {
+  padding: 2px 7px !important;
+  font-size: 0.68rem !important;
+}
+
+.cs-contact-input:focus {
+  outline: none;
+  background-color: #ffffff;
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.28);
+}
+
+.cs-contact-input-full,
+.cs-contact-submit-full {
+  grid-column: 1 / -1;
+}
+
+.cs-contact-input::placeholder {
+  color: var(--cs-text-muted);
+}
+
+.cs-contact-submit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 7px;
+  border: none;
+  background: linear-gradient(135deg, #16a34a, #22c55e);
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .footer {
+    margin-top: 16px !important;
+    padding-bottom: 66px !important;
+  }
+
+  .footer-main {
+    padding: 8px 12px 6px !important;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px 10px !important;
+  }
+
+  .footer-brand-col,
+  .footer-col:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .footer-brand-wrap {
+    margin-bottom: 4px !important;
+  }
+
+  .footer-desc {
+    font-size: 0.74rem !important;
+    line-height: 1.35 !important;
+    margin-bottom: 6px !important;
+    max-width: 100% !important;
+  }
+
+  .footer-trust-badge {
+    font-size: 0.68rem !important;
+    padding: 3px 9px !important;
+  }
+
+  .footer-heading {
+    font-size: 0.8rem !important;
+    margin-bottom: 5px !important;
+    padding-bottom: 3px !important;
+  }
+
+  .footer-list {
+    gap: 2px !important;
+  }
+
+  .footer-nav-link,
+  .footer-nav-btn {
+    font-size: 0.75rem !important;
+    line-height: 1.3 !important;
+    padding: 1px 0 !important;
+  }
+
+  .footer-col:last-child {
+    padding: 8px 10px !important;
+    border-radius: 12px !important;
+  }
+
+  .footer-alert-sub {
+    font-size: 0.72rem !important;
+    line-height: 1.3 !important;
+    margin-bottom: 6px !important;
+  }
+
+  .cs-footer-contact-box {
+    padding: 6px 8px !important;
+    margin-bottom: 6px !important;
+    border-radius: 10px !important;
+  }
+
+  .cs-footer-contact-form {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 5px !important;
+  }
+
+  .cs-contact-input,
+  .cs-contact-submit-btn {
+    padding: 5px 8px !important;
+    font-size: 0.74rem !important;
+  }
+
+  .whatsapp-form {
+    flex-direction: row !important;
+    gap: 6px !important;
+    margin-bottom: 6px !important;
+  }
+
+  .whatsapp-input {
+    min-width: 0;
+    padding: 6px 10px !important;
+    font-size: 0.76rem !important;
+  }
+
+  .footer-cities {
+    margin-top: 6px !important;
+    padding-top: 6px !important;
+  }
+
+  .footer-cities-label {
+    font-size: 0.64rem !important;
+    margin-bottom: 4px !important;
+  }
+
+  .footer-city-pills {
+    gap: 4px !important;
+  }
+
+  .footer-city-pill {
+    padding: 2px 7px !important;
+    font-size: 0.66rem !important;
+  }
+
+  .footer-bottom {
+    padding: 8px 14px !important;
+  }
+
+  .footer-bottom-inner {
+    gap: 6px !important;
+    font-size: 0.7rem !important;
+  }
+
+  .footer-helpline-group {
+    gap: 4px 12px !important;
+  }
+
+  .footer-helpline-item {
+    font-size: 0.72rem !important;
+  }
+
+  .footer-bottom-right {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px !important;
+  }
+}
+
+/* ============================================================================
+   7. MODALS, AUTH & JOB APPLICATION
+   ============================================================================ */
+.modal-backdrop {
+  background-color: rgba(23, 37, 84, 0.28) !important;
+  backdrop-filter: blur(8px);
+}
+
+.modal-box,
+.modal-box-portal,
+.cs-emp-charges-modal {
+  background: #ffffff !important;
+  color: var(--cs-text-main) !important;
+  border: 1px solid var(--cs-border-strong) !important;
+  box-shadow: var(--cs-shadow-lg) !important;
+}
+
+.modal-title,
+.info-modal-title,
+.form-label {
+  color: var(--cs-text-main) !important;
+}
+
+.modal-subtitle,
+.info-modal-text {
+  color: var(--cs-text-muted) !important;
+}
+
+.modal-badge {
+  background-color: #eff6ff !important;
+  color: var(--cs-primary) !important;
+  border: 1px solid var(--cs-border-strong) !important;
+}
+
+.cs-auth-box-inner {
+  position: relative;
+  overflow: hidden;
+}
+
+.cs-auth-top-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #2563eb, #0ea5e9, #22c55e, #2563eb);
+  background-size: 200% 100%;
+  animation: csAccentFlow 5s linear infinite;
+  z-index: 2;
+}
+
+.modal-brand-halo {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.modal-box-portal:hover .modal-brand-halo {
+  transform: scale(1.06) rotate(-3deg);
+  box-shadow: 0 12px 26px -10px rgba(37, 99, 235, 0.45);
+}
+
+.auth-tabs,
+.cs-auth-tabs {
+  position: relative;
+  background-color: #f1f5f9 !important;
+  border: 1px solid rgba(203, 213, 225, 0.85) !important;
+  padding: 4px !important;
+  border-radius: 9999px !important;
+}
+
+.auth-tab-btn,
+.cs-auth-tab-btn {
+  position: relative;
+  overflow: hidden;
+  color: #475569 !important;
+  background: transparent !important;
+  border-radius: 9999px !important;
+  transition: color 0.2s ease;
+}
+
+.cs-auth-tab-pill {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  box-shadow: 0 6px 16px -6px rgba(37, 99, 235, 0.65);
+  z-index: 0;
+}
+
+.cs-auth-tab-content {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.auth-tab-btn.active,
+.cs-auth-tab-btn.active {
+  background: transparent !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+.auth-tab-btn.active .auth-tab-check,
+.cs-auth-tab-btn.active .auth-tab-check {
+  color: #ffffff !important;
+  font-weight: 800;
+}
+
+.modal-input-wrap {
+  transition: transform 0.2s ease;
+}
+
+.modal-input-wrap:focus-within {
+  transform: translateY(-1px);
+}
+
+.modal-input-wrap .modal-input-icon {
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.modal-input-wrap:focus-within .modal-input-icon {
+  color: #2563eb !important;
+  transform: scale(1.08);
+}
+
+.modal-input:focus {
+  border-color: #2563eb !important;
+  box-shadow: 0 0 0 3.5px rgba(37, 99, 235, 0.14) !important;
+}
+
+.btn-modal-submit {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 12px 24px -10px rgba(37, 99, 235, 0.62) !important;
+  transition: box-shadow 0.25s ease !important;
+}
+
+.btn-modal-submit:hover {
+  box-shadow: 0 16px 30px -10px rgba(37, 99, 235, 0.72) !important;
+}
+
+/* ============================================================================
+   8. JOB SEEKER, JOB POSTER & ADMIN DASHBOARDS (ROYAL BLUE SIDEBAR + LIGHT MAIN)
+   ============================================================================ */
+.cs-admin-dashboard {
+  background-color: var(--cs-bg-soft) !important;
+  color: var(--cs-text-main) !important;
+}
+
+.cs-admin-sidebar {
+  position: relative;
+  background: radial-gradient(circle at 18% 8%, rgba(56, 189, 248, 0.18), transparent 42%),
+              linear-gradient(180deg, #1e3a8a 0%, #1d4ed8 48%, #2563eb 100%) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.18) !important;
+  box-shadow: 6px 0 28px -14px rgba(15, 23, 42, 0.45) !important;
+  color: #ffffff !important;
+}
+
+.cs-sidebar-brand {
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.cs-sidebar-profile {
+  background: rgba(255, 255, 255, 0.13) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  border-radius: 16px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 12px 24px -14px rgba(15, 23, 42, 0.35) !important;
+  color: #ffffff !important;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, border-color 0.25s ease !important;
+}
+
+.cs-sidebar-profile:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.19) !important;
+  border-color: rgba(255, 255, 255, 0.42) !important;
+}
+
+.cs-worker-avatar {
+  background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%) !important;
+  border: 2px solid rgba(255, 255, 255, 0.45) !important;
+  box-shadow: 0 8px 18px -6px rgba(15, 23, 42, 0.45) !important;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.cs-sidebar-profile:hover .cs-worker-avatar {
+  transform: scale(1.06) rotate(-3deg);
+}
+
+.cs-sidebar-profile-name,
+.cs-sidebar-profile-role {
+  color: #ffffff !important;
+}
+
+.cs-dash-nav-item {
+  border-radius: 12px !important;
+  color: rgba(255, 255, 255, 0.86) !important;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.22s ease,
+              color 0.22s ease,
+              box-shadow 0.22s ease !important;
+}
+
+.cs-dash-nav-item svg {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cs-dash-nav-item:hover {
+  transform: translateX(4px);
+  background-color: rgba(255, 255, 255, 0.15) !important;
+  color: #ffffff !important;
+}
+
+.cs-dash-nav-item:hover svg {
+  transform: scale(1.1);
+}
+
+.cs-dash-nav-item.is-active {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.14) 100%) !important;
+  color: #ffffff !important;
+  box-shadow: inset 3.5px 0 0 #38bdf8, 0 10px 20px -12px rgba(15, 23, 42, 0.45) !important;
+  font-weight: 700;
+}
+
+.cs-dash-sidebar-logout {
+  border-radius: 12px !important;
+  background-color: rgba(255, 255, 255, 0.13) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.26) !important;
+  transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease !important;
+}
+
+.cs-dash-sidebar-logout:hover {
+  transform: translateY(-1px);
+  background-color: rgba(225, 29, 72, 0.88) !important;
+  border-color: transparent !important;
+  box-shadow: 0 10px 20px -10px rgba(225, 29, 72, 0.65) !important;
+}
+
+.cs-admin-topbar {
+  background-color: rgba(255, 255, 255, 0.96) !important;
+  border-bottom: 1px solid var(--cs-border) !important;
+}
+
+.cs-admin-section-title,
+.cs-kpi-value,
+.cs-dash-panel-title {
+  color: var(--cs-text-main) !important;
+}
+
+.cs-dash-main {
+  position: relative !important;
+  background-color: var(--cs-bg-soft) !important;
+}
+
+.cs-page-corner-notif {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: -4px;
+  margin-bottom: 8px;
+}
+
+.cs-page-notif-btn {
+  background: #ffffff !important;
+  border: 1px solid #bfdbfe !important;
+  color: #1d4ed8 !important;
+  box-shadow: 0 4px 12px -4px rgba(37, 99, 235, 0.22) !important;
+}
+
+.cs-page-notif-btn:hover {
+  background: #eff6ff !important;
+  border-color: #60a5fa !important;
+  transform: translateY(-1px);
+}
+
+.cs-kpi-card,
+.cs-dash-summary-grid > .cs-dash-card,
+.cs-dash-panel,
+.cs-admin-main .cs-dash-summary-grid > .cs-dash-card,
+.cs-admin-main .cs-dash-panel {
+  background: #ffffff !important;
+  border: 1px solid var(--cs-border) !important;
+  box-shadow: var(--cs-shadow-sm) !important;
+}
+
+.cs-kpi-card:hover,
+.cs-dash-summary-grid > .cs-dash-card:hover {
+  border-color: var(--cs-sky) !important;
+  box-shadow: var(--cs-shadow-md) !important;
+}
+
+.cs-admin-notif-badge-dark {
+  background-color: var(--cs-primary) !important;
+}
+
+/* Job Poster Charges Modal */
+.cs-emp-charges-backdrop {
+  background-color: rgba(23, 37, 84, 0.3) !important;
+}
+
+.cs-emp-plan-card {
+  background: var(--cs-bg-soft) !important;
+  border: 1.5px solid var(--cs-border-strong) !important;
+  color: var(--cs-text-main) !important;
+}
+
+.cs-emp-plan-card.is-selected {
+  background: #eff6ff !important;
+  border-color: var(--cs-primary) !important;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2) !important;
+}
+
+.cs-emp-plan-name,
+.cs-emp-plan-employees,
+.cs-emp-payment-label {
+  color: var(--cs-text-muted) !important;
+}
+
+.cs-emp-plan-card strong {
+  color: var(--cs-primary) !important;
+}
+
+.cs-emp-payment-option {
+  background: var(--cs-bg-soft) !important;
+  border: 1px solid var(--cs-border-strong) !important;
+  color: var(--cs-text-main) !important;
+}
+
+/* ============================================================================
+   9. GLOBAL MOBILE RESPONSIVE POLISH & SMOOTH ANIMATIONS
+   ============================================================================ */
+html,
+body,
+.app-wrapper {
+  overflow-x: clip;
+}
+
+#how-it-works-section,
+#about-section,
+#live-jobs-section,
+#categories-section,
+#footer-contact {
+  scroll-margin-top: 84px;
+}
+
+.cs-single-section-view {
+  padding-top: 24px;
+}
+
+/* Smooth GPU-accelerated hover & scroll reveal */
+[data-scroll-reveal] {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+[data-scroll-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cs-cat-card,
+.cs-featured-card,
+.cs-hub-card,
+.cs-story-card,
+.cs-step-card,
+.cs-faq-item,
+.job-card {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.25s ease,
+              border-color 0.25s ease !important;
+}
+
+.cs-cat-card:hover,
+.cs-featured-card:hover,
+.cs-hub-card:hover,
+.cs-story-card:hover,
+.cs-step-card:hover {
+  transform: translateY(-4px);
+}
+
+.cs-mobile-sticky-bar {
+  animation: csStickySlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes csStickySlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes csFloatOrb {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(8px, -12px, 0) scale(1.06);
+  }
+}
+
+@keyframes csPulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(34, 197, 94, 0);
+  }
+}
+
+@keyframes csFloatBadge {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar-container,
+  .has-job-results .navbar-container {
+    padding: 0 12px !important;
+    gap: 6px !important;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .navbar-actions,
+  .has-job-results .navbar-actions {
+    gap: 6px !important;
+    flex-shrink: 0;
+  }
+
+  .brand-logo {
+    min-width: 0;
+    flex-shrink: 1;
+  }
+
+  .hero-section {
+    min-height: auto !important;
+    padding: 24px 14px 40px !important;
+  }
+
+  .hero-content {
+    padding: 10px 4px 14px !important;
+    width: 100%;
+  }
+
+  .hero-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(244, 248, 255, 0.92) 0%,
+      rgba(255, 255, 255, 0.88) 62%,
+      rgba(244, 248, 255, 0.94) 100%
+    ) !important;
+  }
+
+  .hero-pill-badge {
+    font-size: 0.68rem !important;
+    padding: 5px 12px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .hero-headline {
+    font-size: clamp(1.5rem, 6.6vw, 2.1rem) !important;
+    line-height: 1.18 !important;
+    margin-bottom: 10px !important;
+  }
+
+  .hero-subtitle {
+    font-size: 0.88rem !important;
+    line-height: 1.48 !important;
+    margin: 0 auto 16px !important;
+    max-width: 100% !important;
+    padding: 0 4px;
+  }
+
+  .hero-search-bar {
+    padding: 8px !important;
+    border-radius: 16px !important;
+    gap: 4px !important;
+  }
+
+  .hero-search-bar .search-input-group,
+  .hero-search-bar .search-input-group.city-group {
+    padding: 7px 8px !important;
+    gap: 8px !important;
+  }
+
+  .hero-input {
+    font-size: 0.86rem !important;
+  }
+
+  .btn-hero-city-search {
+    width: 34px !important;
+    height: 34px !important;
+  }
+
+  .btn-hero-search {
+    width: 100%;
+    min-height: 42px;
+    border-radius: 12px !important;
+    font-size: 0.88rem !important;
+    justify-content: center;
+  }
+
+  .hero-quick-chips {
+    gap: 6px !important;
+    margin-top: 14px !important;
+    justify-content: center;
+  }
+
+  .hero-chips-label {
+    width: 100%;
+    text-align: center;
+    font-size: 0.74rem !important;
+    margin: 0 0 2px !important;
+  }
+
+  .hero-chip-btn {
+    font-size: 0.74rem !important;
+    padding: 5px 10px !important;
+  }
+
+  .hero-dual-ctas {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px !important;
+    margin-top: 16px !important;
+    width: 100%;
+  }
+
+  .btn-hero-primary,
+  .btn-hero-secondary {
+    width: 100%;
+    min-height: 42px !important;
+    padding: 9px 10px !important;
+    font-size: 0.82rem !important;
+    white-space: nowrap;
+  }
+
+  /* Sections spacing on mobile */
+  .cs-featured-section,
+  .cs-categories-section,
+  .cs-how-section,
+  .cs-hubs-section,
+  .cs-stories-section,
+  .cs-employer-cta-section,
+  .cs-faq-section {
+    padding: 26px 0 !important;
+  }
+
+  .cs-section-container {
+    padding: 0 14px !important;
+  }
+
+  .cs-section-title {
+    font-size: 1.28rem !important;
+    line-height: 1.25 !important;
+  }
+
+  .cs-section-sub {
+    font-size: 0.84rem !important;
+  }
+
+  .cs-employer-cta-box {
+    padding: 18px 16px !important;
+    border-radius: 16px !important;
+    gap: 12px !important;
+  }
+
+  .cs-employer-cta-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .navbar-container,
+  .has-job-results .navbar-container {
+    height: 64px !important;
+    padding: 0 10px !important;
+    gap: 6px !important;
+  }
+
+  .app-wrapper {
+    padding-top: 64px !important;
+  }
+
+  .brand-logo,
+  .has-job-results .brand-logo {
+    gap: 6px !important;
+  }
+
+  .brand-logo-icon-outer,
+  .has-job-results .brand-logo-icon-outer {
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 10px !important;
+    flex-shrink: 0;
+  }
+
+  .brand-svg,
+  .has-job-results .brand-svg {
+    width: 22px !important;
+    height: 22px !important;
+  }
+
+  .brand-title,
+  .has-job-results .brand-title {
+    font-size: 0.92rem !important;
+    line-height: 1.1;
+  }
+
+  .brand-tagline,
+  .has-job-results .brand-tagline {
+    display: block !important;
+    font-size: 0.42rem !important;
+    letter-spacing: 0.08em !important;
+    white-space: nowrap;
+  }
+
+  .navbar-actions,
+  .has-job-results .navbar-actions {
+    gap: 5px !important;
+  }
+
+  .btn-lang,
+  .has-job-results .btn-lang {
+    width: 36px !important;
+    height: 36px !important;
+    padding: 0 !important;
+    justify-content: center !important;
+    flex-shrink: 0;
+  }
+
+  .btn-lang > span,
+  .btn-lang > .chevron,
+  .has-job-results .btn-lang > span,
+  .has-job-results .btn-lang > .chevron {
+    display: none !important;
+  }
+
+  .btn-login,
+  .has-job-results .btn-login {
+    width: auto !important;
+    height: 36px !important;
+    padding: 0 10px !important;
+    gap: 4px !important;
+    font-size: 0.72rem !important;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .btn-login > span,
+  .has-job-results .btn-login > span {
+    display: inline !important;
+  }
+
+  .btn-login > .icon-sm,
+  .btn-login > .chevron,
+  .has-job-results .btn-login > .icon-sm,
+  .has-job-results .btn-login > .chevron {
+    width: 14px !important;
+    height: 14px !important;
+  }
+
+  .btn-mobile-menu {
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 10px !important;
+    flex-shrink: 0;
+  }
+
+  .dropdown-lang {
+    right: -40px !important;
+  }
+
+  .stats-section {
+    margin-top: -18px !important;
+    padding: 0 12px !important;
+  }
+
+  .stats-card {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+    padding: 12px !important;
+    border-radius: 18px !important;
+    background: rgba(255, 255, 255, 0.94) !important;
+    backdrop-filter: blur(12px);
+  }
+
+  .stat-item {
+    background: linear-gradient(145deg, #ffffff 0%, #f0f7ff 100%);
+    border: 1px solid rgba(37, 99, 235, 0.14);
+    border-radius: 14px;
+    padding: 10px 8px;
+    box-shadow: 0 4px 12px -4px rgba(37, 99, 235, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .stat-item:active {
+    transform: scale(0.97);
+  }
+
+  .stat-value {
+    font-size: 1.25rem !important;
+    background: linear-gradient(135deg, #1d4ed8, #0284c7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .stat-label {
+    font-size: 0.72rem !important;
+  }
+
+  .hero-ambient-orbs .hero-orb {
+    animation: csFloatOrb 7s ease-in-out infinite;
+  }
+
+  .hero-ambient-orbs .hero-orb-2 {
+    animation-delay: -3.2s;
+  }
+
+  .hero-pill-badge {
+    position: relative;
+    animation: csPulseGlow 2.4s ease-in-out infinite;
+  }
+
+  .about-glass-badge {
+    animation: csFloatBadge 4s ease-in-out infinite;
+  }
+
+  .about-section {
+    padding: 24px 12px !important;
+  }
+
+  .about-card {
+    padding: 16px !important;
+    border-radius: 18px !important;
+  }
+
+  .about-grid {
+    gap: 16px !important;
+  }
+
+  .section-heading {
+    font-size: 1.32rem !important;
+    line-height: 1.25 !important;
+  }
+
+  .jobs-section {
+    padding: 24px 12px !important;
+  }
+
+  .jobs-grid {
+    gap: 12px !important;
+  }
+
+  .job-card {
+    padding: 14px !important;
+    border-radius: 16px !important;
+  }
+
+  .cs-categories-grid,
+  .cs-hubs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  .cs-cat-card,
+  .cs-hub-card {
+    position: relative;
+    overflow: hidden;
+    padding: 12px !important;
+    border-radius: 14px !important;
+    background: linear-gradient(155deg, #ffffff 0%, #f4f8ff 100%) !important;
+    border: 1px solid rgba(37, 99, 235, 0.16) !important;
+    box-shadow: 0 6px 16px -6px rgba(37, 99, 235, 0.12) !important;
+  }
+
+  .cs-cat-card::after,
+  .cs-hub-card::after {
+    content: '';
+    position: absolute;
+    top: -18px;
+    right: -18px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.18), transparent 70%);
+    pointer-events: none;
+  }
+
+  .cs-cat-card:active,
+  .cs-hub-card:active,
+  .cs-featured-card:active,
+  .job-card:active {
+    transform: scale(0.97) !important;
+  }
+
+  .cs-cat-title {
+    font-size: 0.86rem !important;
+  }
+
+  .cs-cat-count {
+    font-size: 0.72rem !important;
+  }
+
+  .cs-mobile-sticky-bar {
+    margin: 0 10px 10px;
+    border-radius: 16px !important;
+    border: 1px solid rgba(37, 99, 235, 0.18) !important;
+    background: rgba(255, 255, 255, 0.92) !important;
+    backdrop-filter: blur(16px);
+    box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.22) !important;
+    padding: 8px 10px !important;
+  }
+
+  .cs-mobile-sticky-btn.is-primary {
+    background: linear-gradient(135deg, #1d4ed8, #2563eb) !important;
+    box-shadow: 0 6px 14px -4px rgba(37, 99, 235, 0.45);
+  }
+
+  .cs-mobile-sticky-btn:active {
+    transform: scale(0.96);
+  }
+
+  .modal-box,
+  .modal-box-portal,
+  .cs-emp-charges-modal {
+    width: calc(100vw - 20px) !important;
+    max-width: 100% !important;
+    max-height: 90svh !important;
+    padding: 16px !important;
+    border-radius: 18px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .brand-tagline,
+  .has-job-results .brand-tagline {
+    display: none !important;
+  }
+
+  .btn-login,
+  .has-job-results .btn-login {
+    padding: 0 8px !important;
+    font-size: 0.68rem !important;
+  }
+
+  .hero-dual-ctas {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================================
+   10. VISUAL DECORATION & PREMIUM POLISH (DESKTOP + MOBILE)
+   ============================================================================ */
+
+/* Hero headline crisp contrast + glowing badge dot */
+.hero-headline {
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: #0f172a !important;
+  color: #0f172a !important;
+  text-shadow: 0 2px 20px rgba(255, 255, 255, 0.96) !important;
+}
+
+.hero-pill-badge {
+  border-color: rgba(34, 197, 94, 0.4) !important;
+  box-shadow: 0 6px 20px -6px rgba(37, 99, 235, 0.2), 0 0 0 1px rgba(255, 255, 255, 0.8) inset !important;
+}
+
+.hero-pill-badge::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #16a34a;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.22);
+  flex-shrink: 0;
+}
+
+/* Stats Bar: Individual decorated cards */
+.stats-card {
+  border-radius: 22px !important;
+  border: 1px solid rgba(37, 99, 235, 0.18) !important;
+}
+
+.stat-item {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(155deg, #ffffff 0%, #f4f8ff 100%);
+  border: 1px solid rgba(37, 99, 235, 0.12);
+  border-radius: 16px;
+  padding: 14px 16px;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.stat-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 16px;
+  right: 16px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2563eb, #22d3ee);
+  opacity: 0.7;
+}
+
+.stat-item:hover {
+  border-color: rgba(37, 99, 235, 0.32);
+  box-shadow: 0 12px 24px -10px rgba(37, 99, 235, 0.22);
+}
+
+.stat-value {
+  background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* About Section: Center floating badge cleanly + decorate cards */
+.about-card {
+  position: relative;
+  overflow: hidden;
+  background-image:
+    radial-gradient(520px circle at 96% 6%, rgba(56, 189, 248, 0.14), transparent 55%),
+    radial-gradient(460px circle at 4% 94%, rgba(37, 99, 235, 0.1), transparent 55%),
+    linear-gradient(135deg, #ffffff 0%, #f4f8ff 100%) !important;
+}
+
+.about-bento-grid {
+  position: relative;
+}
+
+.about-glass-badge {
+  left: 0 !important;
+  right: 0 !important;
+  margin-inline: auto !important;
+  top: calc(50% - 16px) !important;
+  width: fit-content !important;
+  max-width: calc(100% - 20px) !important;
+  padding: 8px 16px !important;
+  font-size: 0.74rem !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  border: 1.5px solid #93c5fd !important;
+  box-shadow: 0 14px 30px -8px rgba(15, 23, 42, 0.24), 0 0 0 2px rgba(255, 255, 255, 0.85) inset !important;
+}
+
+.about-trust-pill {
+  background: linear-gradient(145deg, #ffffff, #f0f7ff) !important;
+  border: 1px solid rgba(37, 99, 235, 0.18) !important;
+  box-shadow: 0 4px 12px -4px rgba(37, 99, 235, 0.12);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.about-trust-pill:hover {
+  transform: translateY(-2px);
+  border-color: rgba(37, 99, 235, 0.36) !important;
+  box-shadow: 0 8px 18px -6px rgba(37, 99, 235, 0.2);
+}
+
+.pillar-icon-box {
+  background: linear-gradient(135deg, #eff6ff, #dbeafe) !important;
+  border: 1px solid rgba(37, 99, 235, 0.2) !important;
+  box-shadow: 0 4px 10px -4px rgba(37, 99, 235, 0.25);
+}
+
+.bento-card {
+  border: 1px solid rgba(37, 99, 235, 0.16);
+  box-shadow: 0 10px 24px -10px rgba(15, 23, 42, 0.16);
+}
+
+.aim-mission-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(37, 99, 235, 0.16) !important;
+  background: linear-gradient(160deg, #ffffff 0%, #f8fbff 100%) !important;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.aim-mission-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #2563eb, #38bdf8);
+}
+
+.aim-mission-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(37, 99, 235, 0.35) !important;
+  box-shadow: 0 16px 32px -12px rgba(37, 99, 235, 0.2) !important;
+}
+
+.pillar-item {
+  background: linear-gradient(160deg, #ffffff 0%, #f4f8ff 100%) !important;
+  border: 1px solid rgba(37, 99, 235, 0.14) !important;
+  cursor: pointer;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.pillar-item:hover,
+.pillar-item:focus-visible {
+  transform: translateY(-3px);
+  border-color: rgba(37, 99, 235, 0.36) !important;
+  box-shadow: 0 10px 22px -10px rgba(37, 99, 235, 0.24) !important;
+  outline: none;
+}
+
+/* Latest Verified Openings Section & Job Cards Decoration */
+.cs-featured-section {
+  background:
+    radial-gradient(640px circle at 10% 10%, rgba(37, 99, 235, 0.06), transparent 60%),
+    radial-gradient(560px circle at 92% 88%, rgba(6, 182, 212, 0.06), transparent 60%),
+    #f8fbff !important;
+}
+
+.cs-featured-grid {
+  align-items: stretch;
+}
+
+.cs-btn-outline-primary {
+  background: linear-gradient(145deg, #ffffff, #eff6ff) !important;
+  border: 1.5px solid rgba(37, 99, 235, 0.28) !important;
+  box-shadow: 0 6px 16px -6px rgba(37, 99, 235, 0.18);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease !important;
+}
+
+.cs-btn-outline-primary:hover {
+  transform: translateY(-2px);
+  border-color: #2563eb !important;
+  box-shadow: 0 10px 22px -8px rgba(37, 99, 235, 0.28);
+}
+
+.job-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 20px !important;
+  border: 1px solid rgba(37, 99, 235, 0.16) !important;
+  background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%) !important;
+}
+
+.job-card-body {
+  flex: 1;
+}
+
+.job-card-footer {
+  margin-top: auto;
+}
+
+.job-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #2563eb, #06b6d4);
+  opacity: 0.35;
+  transition: opacity 0.25s ease;
+}
+
+.job-card:hover {
+  border-color: rgba(37, 99, 235, 0.42) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 20px 36px -14px rgba(37, 99, 235, 0.24) !important;
+}
+
+.job-card:hover::before {
+  opacity: 1;
+}
+
+.job-company-avatar {
+  box-shadow: 0 6px 14px -4px rgba(37, 99, 235, 0.28);
+}
+
+.job-highlights-box {
+  background: linear-gradient(180deg, #f8fbff 0%, #f1f6fe 100%) !important;
+  border: 1px solid rgba(37, 99, 235, 0.12) !important;
+  border-radius: 14px !important;
+}
+
+.job-skill-chip {
+  background-color: #ffffff !important;
+  border: 1px solid rgba(37, 99, 235, 0.16) !important;
+  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.04);
+}
+
+.job-salary-amount {
+  background: linear-gradient(135deg, #1d4ed8, #0284c7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.btn-apply {
+  background: linear-gradient(135deg, #1d4ed8, #2563eb) !important;
+  box-shadow: 0 8px 18px -6px rgba(37, 99, 235, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+}
+
+.btn-apply:hover {
+  background: linear-gradient(135deg, #1e40af, #1d4ed8) !important;
+  box-shadow: 0 12px 24px -6px rgba(37, 99, 235, 0.55) !important;
+}
+
+.job-bookmark-footer {
+  border-color: rgba(37, 99, 235, 0.2) !important;
+  background-color: #f8fbff !important;
+}
+
+.job-bookmark-footer:hover {
+  border-color: #2563eb !important;
+  background-color: #eff6ff !important;
+}
+
+/* Popular Job Categories Section & Marquee Cards Decoration */
+.cs-categories-section {
+  background:
+    radial-gradient(580px circle at 16% 18%, rgba(37, 99, 235, 0.06), transparent 60%),
+    radial-gradient(520px circle at 86% 82%, rgba(6, 182, 212, 0.06), transparent 60%),
+    #ffffff !important;
+}
+
+.cs-categories-marquee {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000000 5%, #000000 95%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000000 5%, #000000 95%, transparent 100%);
+  padding: 6px 0 12px;
+}
+
+.cs-categories-marquee:hover .cs-categories-marquee-track {
+  animation-play-state: paused;
+}
+
+.cs-cat-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px !important;
+  border: 1px solid rgba(37, 99, 235, 0.16) !important;
+  background: linear-gradient(155deg, #ffffff 0%, #f5f9ff 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 10px 24px -12px rgba(15, 23, 42, 0.12) !important;
+}
+
+.cs-cat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #2563eb, #06b6d4);
+  opacity: 0.45;
+  transition: opacity 0.25s ease;
+}
+
+.cs-cat-card:hover::before {
+  opacity: 1;
+}
+
+.cs-cat-card::after {
+  content: '';
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.2), transparent 70%);
+  pointer-events: none;
+}
+
+.cs-cat-icon {
+  background: linear-gradient(135deg, #eff6ff, #dbeafe) !important;
+  border: 1px solid rgba(37, 99, 235, 0.2) !important;
+  box-shadow: 0 4px 10px -4px rgba(37, 99, 235, 0.22);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, color 0.25s ease !important;
+}
+
+.cs-cat-card:hover .cs-cat-icon {
+  background: linear-gradient(135deg, #1d4ed8, #2563eb) !important;
+  color: #ffffff !important;
+}
+
+.cs-cat-count {
+  background: linear-gradient(135deg, #eff6ff, #e0f2fe) !important;
+  border: 1px solid rgba(37, 99, 235, 0.22) !important;
+  color: #1d4ed8 !important;
+  font-weight: 700 !important;
+}
+
+.cs-cat-footer {
+  padding-top: 10px;
+  border-top: 1px solid rgba(37, 99, 235, 0.1);
+}
+
+.cs-cat-footer svg {
+  transition: transform 0.22s ease;
+}
+
+.cs-cat-card:hover .cs-cat-footer svg {
+  transform: translateX(4px);
+}
+
+.cs-cat-card:hover {
+  border-color: rgba(37, 99, 235, 0.38) !important;
+  box-shadow: 0 14px 28px -12px rgba(37, 99, 235, 0.24) !important;
+}
+
+/* How CareerSetu Works Section, Step Cards & Connectors Decoration */
+.cs-how-section {
+  background:
+    radial-gradient(620px circle at 14% 16%, rgba(37, 99, 235, 0.06), transparent 60%),
+    radial-gradient(540px circle at 88% 84%, rgba(6, 182, 212, 0.06), transparent 60%),
+    #f8fbff !important;
+}
+
+.cs-role-toggle {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 8px 20px -8px rgba(37, 99, 235, 0.18) !important;
+}
+
+.cs-step-card {
+  position: relative;
+  overflow: visible !important;
+  border-radius: 18px !important;
+  border: 1px solid rgba(37, 99, 235, 0.16) !important;
+  background: linear-gradient(165deg, #ffffff 0%, #f5f9ff 100%) !important;
+}
+
+.cs-step-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  border-radius: 18px 18px 0 0;
+  background: linear-gradient(90deg, #2563eb, #38bdf8);
+  opacity: 0.7;
+  transition: opacity 0.25s ease;
+}
+
+.cs-step-card:hover::before {
+  opacity: 1;
+}
+
+.cs-step-card:hover {
+  border-color: rgba(37, 99, 235, 0.38) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 18px 34px -12px rgba(37, 99, 235, 0.24) !important;
+}
+
+.cs-step-num {
+  box-shadow: 0 4px 12px -2px rgba(37, 99, 235, 0.35);
+}
+
+.cs-step-icon {
+  background: linear-gradient(135deg, #eff6ff, #dbeafe) !important;
+  border: 1px solid rgba(37, 99, 235, 0.22) !important;
+  box-shadow: 0 4px 10px -4px rgba(37, 99, 235, 0.22);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, color 0.25s ease !important;
+}
+
+.cs-step-card:hover .cs-step-icon {
+  transform: scale(1.1) rotate(-4deg);
+  background: linear-gradient(135deg, #1d4ed8, #2563eb) !important;
+  color: #ffffff !important;
+}
+
+@keyframes csConnectorNudge {
+  0%, 100% {
+    transform: translate(0, -50%);
+  }
+  50% {
+    transform: translate(4px, -50%);
+  }
+}
+
+.cs-step-connector {
+  z-index: 6 !important;
+  background: linear-gradient(135deg, #ffffff, #eff6ff) !important;
+  border: 1.5px solid #93c5fd !important;
+  box-shadow: 0 6px 14px -4px rgba(37, 99, 235, 0.28) !important;
+  animation: csConnectorNudge 2.2s ease-in-out infinite;
+}
+
+/* Regional Hiring Hubs Section & Cards Decoration */
+.cs-hubs-section {
+  background:
+    radial-gradient(620px circle at 82% 18%, rgba(37, 99, 235, 0.06), transparent 60%),
+    radial-gradient(520px circle at 16% 85%, rgba(6, 182, 212, 0.06), transparent 60%),
+    #ffffff !important;
+}
+
+.cs-hub-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px !important;
+  border: 1px solid rgba(37, 99, 235, 0.16) !important;
+  background: linear-gradient(155deg, #ffffff 0%, #f5f9ff 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 10px 22px -12px rgba(15, 23, 42, 0.1) !important;
+}
+
+.cs-hub-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3.5px;
+  background: linear-gradient(180deg, #2563eb, #06b6d4);
+  opacity: 0.45;
+  transition: opacity 0.25s ease;
+}
+
+.cs-hub-card::after {
+  content: '';
+  position: absolute;
+  top: -22px;
+  right: -22px;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.18), transparent 70%);
+  pointer-events: none;
+}
+
+.cs-hub-card:hover {
+  border-color: rgba(37, 99, 235, 0.4) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 16px 30px -12px rgba(37, 99, 235, 0.26) !important;
+}
+
+.cs-hub-card:hover::before {
+  opacity: 1;
+}
+
+.cs-hub-icon {
+  background: linear-gradient(135deg, #eff6ff, #dbeafe) !important;
+  border: 1px solid rgba(37, 99, 235, 0.2) !important;
+  box-shadow: 0 4px 10px -4px rgba(37, 99, 235, 0.22);
+}
+
+.cs-hub-name {
+  transition: color 0.2s ease;
+}
+
+.cs-hub-card:hover .cs-hub-name {
+  color: #1d4ed8 !important;
+}
+
+.cs-hub-count {
+  background: linear-gradient(135deg, #eff6ff, #e0f2fe) !important;
+  border: 1px solid rgba(37, 99, 235, 0.22) !important;
+  color: #1d4ed8 !important;
+  font-weight: 700 !important;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease !important;
+}
+
+.cs-hub-card:hover .cs-hub-count {
+  background: linear-gradient(135deg, #1d4ed8, #2563eb) !important;
+  border-color: #1d4ed8 !important;
+  color: #ffffff !important;
+}
+
+/* FAQ Accordion Section & Items Decoration */
+.cs-faq-section {
+  background:
+    radial-gradient(600px circle at 15% 20%, rgba(37, 99, 235, 0.06), transparent 60%),
+    radial-gradient(520px circle at 85% 80%, rgba(6, 182, 212, 0.06), transparent 60%),
+    #f8fbff !important;
+}
+
+.cs-faq-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px !important;
+  border: 1px solid rgba(37, 99, 235, 0.15) !important;
+  background: linear-gradient(160deg, #ffffff 0%, #f8fbff 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 6px 18px -10px rgba(15, 23, 42, 0.1) !important;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease !important;
+}
+
+.cs-faq-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3.5px;
+  background: linear-gradient(180deg, #2563eb, #06b6d4);
+  opacity: 0.35;
+  transition: opacity 0.22s ease;
+}
+
+.cs-faq-item:hover {
+  transform: translateY(-2px);
+  border-color: rgba(37, 99, 235, 0.34) !important;
+  box-shadow: 0 12px 24px -12px rgba(37, 99, 235, 0.2) !important;
+}
+
+.cs-faq-item:hover::before,
+.cs-faq-item.is-open::before {
+  opacity: 1;
+}
+
+.cs-faq-item.is-open {
+  border-color: rgba(37, 99, 235, 0.42) !important;
+  background: linear-gradient(180deg, #f4f8ff 0%, #ffffff 100%) !important;
+  box-shadow: 0 14px 28px -12px rgba(37, 99, 235, 0.24) !important;
+}
+
+.cs-faq-chevron-wrap {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #eff6ff, #dbeafe);
+  border: 1px solid rgba(37, 99, 235, 0.2);
+  color: #1d4ed8;
+  transition: background 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+}
+
+.cs-faq-item:hover .cs-faq-chevron-wrap,
+.cs-faq-item.is-open .cs-faq-chevron-wrap {
+  background: linear-gradient(135deg, #1d4ed8, #2563eb);
+  border-color: #1d4ed8;
+  color: #ffffff;
+}
+
+.cs-faq-answer {
+  border-top: 1px dashed rgba(37, 99, 235, 0.18);
+  padding-top: 12px !important;
+  color: #334155 !important;
+}
+
+/* Footer Decoration & Animations */
+.footer {
+  background-image:
+    radial-gradient(600px circle at 12% 20%, rgba(56, 189, 248, 0.18), transparent 60%),
+    radial-gradient(500px circle at 88% 80%, rgba(14, 165, 233, 0.16), transparent 60%),
+    linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #2563eb 100%) !important;
+}
+
+.footer::before {
+  background: linear-gradient(90deg, #38bdf8, #bae6fd, #ffffff, #38bdf8) !important;
+  background-size: 200% auto;
+  animation: csGradientFlow 6s linear infinite;
+}
+
+.footer-heading::after {
+  background: linear-gradient(90deg, #38bdf8, #bae6fd) !important;
+  width: 28px !important;
+  transition: width 0.25s ease;
+}
+
+.footer-col:hover .footer-heading::after {
+  width: 44px !important;
+}
+
+.footer-trust-badge {
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 6px 16px -6px rgba(15, 23, 42, 0.35);
+}
+
+.footer-trust-badge::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  animation: csEyebrowShimmer 4.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.footer-col:last-child {
+  backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    0 18px 36px -14px rgba(15, 23, 42, 0.45) !important;
+}
+
+.cs-footer-contact-box {
+  box-shadow: 0 10px 24px -8px rgba(15, 23, 42, 0.3) !important;
+}
+
+.cs-contact-submit-btn {
+  box-shadow: 0 6px 14px -4px rgba(22, 163, 74, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.cs-contact-submit-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px -4px rgba(22, 163, 74, 0.55);
+}
+
+@keyframes csWhatsappPulse {
+  0%, 100% {
+    box-shadow: 0 4px 12px rgba(22, 163, 74, 0.35), 0 0 0 0 rgba(34, 197, 94, 0.45);
+  }
+  50% {
+    box-shadow: 0 6px 16px rgba(22, 163, 74, 0.45), 0 0 0 6px rgba(34, 197, 94, 0);
+  }
+}
+
+.btn-whatsapp-icon {
+  animation: csWhatsappPulse 2.6s ease-in-out infinite;
+}
+
+.scroll-top-btn {
+  box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.35) !important;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, color 0.22s ease !important;
+}
+
+.scroll-top-btn:hover {
+  transform: translateY(-3px) scale(1.06);
+  background-color: #38bdf8 !important;
+  color: #0f172a !important;
+}
+
+/* ============================================================================
+   11. ADVANCED ANIMATIONS, SHIMMER & SPECULAR GLASS HIGHLIGHTS
+   ============================================================================ */
+@keyframes csGradientFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes csEyebrowShimmer {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-18deg);
+  }
+}
+
+@keyframes csStepPulseRing {
+  0%, 100% {
+    box-shadow: 0 4px 12px -2px rgba(37, 99, 235, 0.35), 0 0 0 0 rgba(37, 99, 235, 0.35);
+  }
+  50% {
+    box-shadow: 0 4px 14px -2px rgba(37, 99, 235, 0.45), 0 0 0 6px rgba(37, 99, 235, 0);
+  }
+}
+
+/* Glowing animated scroll progress bar */
+.cs-scroll-progress {
+  background: linear-gradient(90deg, #1d4ed8, #06b6d4, #3b82f6) !important;
+  box-shadow: 0 0 12px rgba(6, 182, 212, 0.55);
+}
+
+/* Specular glass highlights across primary cards */
+.stats-card,
+.about-card,
+.job-card,
+.cs-step-card,
+.cs-hub-card,
+.aim-mission-card {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 12px 28px -12px rgba(15, 23, 42, 0.12);
+}
+
+/* Animated eyebrow badges */
+.cs-eyebrow-badge {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(37, 99, 235, 0.22) !important;
+  box-shadow: 0 4px 12px -4px rgba(37, 99, 235, 0.16);
+}
+
+.cs-eyebrow-badge::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+  animation: csEyebrowShimmer 4.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Stat icon interactive micro-rotation */
+.stat-icon-box {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+
+.stat-item:hover .stat-icon-box {
+  transform: scale(1.1) rotate(-4deg);
+  box-shadow: 0 8px 18px -6px rgba(37, 99, 235, 0.3);
+}
+
+/* Step number pulse ring */
+.cs-step-num {
+  animation: csStepPulseRing 2.8s ease-in-out infinite;
+}
+
+/* Hub icon lift on card hover */
+.cs-hub-icon {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, color 0.25s ease;
+}
+
+.cs-hub-card:hover .cs-hub-icon {
+  transform: scale(1.1) translateY(-2px);
+  background-color: #1d4ed8 !important;
+  color: #ffffff !important;
+}
+
+/* Category icon lift on card hover */
+.cs-cat-icon {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cs-cat-card:hover .cs-cat-icon {
+  transform: scale(1.12) rotate(-3deg);
+}
+
+/* ============================================================================
+   11B. CONTACT SECTION (Dedicated Contact Page & Home Section)
+   ============================================================================ */
+.cs-contact-section {
+  position: relative;
+  overflow: hidden;
+  padding: 56px 0 76px;
+  scroll-margin-top: 84px;
+}
+
+.cs-contact-ambient-orb {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  filter: blur(64px);
+  opacity: 0.45;
+  z-index: 0;
+  animation: csContactOrbFloat 11s ease-in-out infinite;
+}
+
+.cs-contact-orb-1 {
+  width: 320px;
+  height: 320px;
+  top: 20px;
+  left: -80px;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.28), rgba(37, 99, 235, 0));
+}
+
+.cs-contact-orb-2 {
+  width: 340px;
+  height: 340px;
+  bottom: 10px;
+  right: -90px;
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.24), rgba(56, 189, 248, 0));
+  animation-delay: -5.5s;
+}
+
+@keyframes csContactOrbFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -16px, 0) scale(1.06);
+  }
+}
+
+.cs-contact-section .cs-section-container {
+  position: relative;
+  z-index: 1;
+}
+
+.cs-contact-badge-pulse {
+  box-shadow: 0 6px 18px -6px rgba(37, 99, 235, 0.35);
+}
+
+.cs-contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 28px;
+  margin-top: 36px;
+  align-items: start;
+}
+
+.cs-contact-info-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cs-contact-info-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px 22px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(203, 213, 225, 0.78);
+  box-shadow: 0 12px 30px -18px rgba(15, 23, 42, 0.22);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.28s ease,
+              border-color 0.28s ease;
+}
+
+.cs-contact-info-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 14%;
+  bottom: 14%;
+  width: 3.5px;
+  border-radius: 0 4px 4px 0;
+  background: linear-gradient(180deg, #2563eb, #0ea5e9);
+  transform: scaleY(0);
+  transform-origin: center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cs-contact-info-card:hover {
+  border-color: rgba(37, 99, 235, 0.45);
+  box-shadow: 0 18px 36px -18px rgba(37, 99, 235, 0.28);
+}
+
+.cs-contact-info-card:hover::before {
+  transform: scaleY(1);
+}
+
+.cs-contact-icon-wrap {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  color: #1d4ed8;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 6px 14px -8px rgba(37, 99, 235, 0.35);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              background 0.3s ease,
+              color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.cs-contact-info-card:hover .cs-contact-icon-wrap {
+  transform: scale(1.1) rotate(-6deg);
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+  box-shadow: 0 10px 20px -8px rgba(37, 99, 235, 0.55);
+}
+
+.cs-contact-info-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.cs-contact-info-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #64748b;
+}
+
+.cs-contact-info-value {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0f172a;
+  text-decoration: none;
+  word-break: break-word;
+  margin: 0;
+  transition: color 0.2s ease;
+}
+
+a.cs-contact-info-value:hover {
+  color: #1d4ed8;
+}
+
+.cs-contact-info-meta {
+  font-size: 0.875rem;
+  color: #475569;
+  margin: 2px 0 0;
+  line-height: 1.45;
+}
+
+.cs-contact-trust-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #eff6ff 0%, #f0f9ff 100%);
+  border: 1px solid rgba(59, 130, 246, 0.28);
+  color: #1e40af;
+  font-size: 0.9rem;
+  font-weight: 600;
+  box-shadow: 0 8px 20px -14px rgba(37, 99, 235, 0.35);
+}
+
+.cs-contact-shield-pulse {
+  animation: csShieldPulse 2.6s ease-in-out infinite;
+}
+
+@keyframes csShieldPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.14);
+    opacity: 0.85;
+  }
+}
+
+.cs-contact-form-card {
+  position: relative;
+  overflow: hidden;
+  padding: 30px 28px 28px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid rgba(191, 219, 254, 0.9);
+  box-shadow: 0 22px 48px -22px rgba(15, 23, 42, 0.26),
+              0 0 0 1px rgba(255, 255, 255, 0.8) inset;
+}
+
+.cs-contact-form-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #2563eb, #0ea5e9, #22c55e, #2563eb);
+  background-size: 200% 100%;
+  animation: csAccentFlow 5s linear infinite;
+}
+
+@keyframes csAccentFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.cs-contact-form-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.cs-contact-form-badge-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  box-shadow: 0 8px 18px -8px rgba(37, 99, 235, 0.65);
+}
+
+.cs-contact-form-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 4px;
+}
+
+.cs-contact-form-sub {
+  font-size: 0.92rem;
+  color: #475569;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.cs-contact-main-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cs-send-fly-icon {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cs-contact-main-submit-btn:hover .cs-send-fly-icon,
+.cs-contact-submit-btn:hover .cs-send-fly-icon {
+  transform: translate(2px, -2px) rotate(-8deg);
+}
+
+.cs-contact-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.cs-contact-field-label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.cs-contact-field-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: 0.95rem;
+  font-family: inherit;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.cs-contact-field-input:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+
+.cs-contact-field-textarea {
+  resize: vertical;
+  min-height: 112px;
+}
+
+.cs-contact-main-submit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+  font-size: 0.98rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 24px -10px rgba(37, 99, 235, 0.6);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cs-contact-main-submit-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px -10px rgba(37, 99, 235, 0.7);
+}
+
+@media (max-width: 900px) {
+  .cs-contact-section {
+    padding: 40px 0 56px;
+  }
+
+  .cs-contact-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .cs-contact-form-card {
+    padding: 22px 18px;
+  }
+}
+
+/* ============================================================================
+   11C. JOB POSTER DASHBOARD: MODERN CARDS, KPIs, TABLE & FEED
+   ============================================================================ */
+@media (min-width: 901px) {
+  .cs-jp-kpi-sticky {
+    position: sticky;
+    top: -20px;
+    z-index: 8;
+    background: linear-gradient(180deg, rgba(248, 250, 252, 0.98) 84%, rgba(248, 250, 252, 0) 100%);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 16px 0 14px;
+    margin: -16px 0 -4px;
+  }
+}
+
+.cs-jp-kpi-card {
+  position: relative;
+  overflow: hidden;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 16px !important;
+  padding: 20px 22px !important;
+  border-radius: 18px !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  border: 1px solid rgba(203, 213, 225, 0.82) !important;
+  box-shadow: 0 12px 28px -18px rgba(15, 23, 42, 0.24) !important;
+  transition: box-shadow 0.25s ease, border-color 0.25s ease !important;
+}
+
+.cs-jp-kpi-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  border-radius: 18px 18px 0 0;
+}
+
+.cs-jp-kpi-card.is-blue::before {
+  background: linear-gradient(90deg, #2563eb, #38bdf8);
+}
+
+.cs-jp-kpi-card.is-indigo::before {
+  background: linear-gradient(90deg, #4f46e5, #818cf8);
+}
+
+.cs-jp-kpi-card.is-emerald::before {
+  background: linear-gradient(90deg, #10b981, #34d399);
+}
+
+.cs-jp-kpi-card.is-amber::before {
+  background: linear-gradient(90deg, #f59e0b, #fbbf24);
+}
+
+.cs-jp-kpi-card:hover {
+  border-color: rgba(37, 99, 235, 0.45) !important;
+  box-shadow: 0 18px 36px -18px rgba(37, 99, 235, 0.28) !important;
+}
+
+.cs-jp-kpi-icon {
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px !important;
+  border-radius: 14px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease !important;
+}
+
+.cs-jp-kpi-card:hover .cs-jp-kpi-icon {
+  transform: scale(1.1) rotate(-5deg);
+  box-shadow: 0 10px 20px -8px rgba(37, 99, 235, 0.35);
+}
+
+.cs-jp-kpi-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.cs-jp-panel-card {
+  border-radius: 20px !important;
+  border: 1px solid rgba(203, 213, 225, 0.82) !important;
+  box-shadow: 0 16px 36px -22px rgba(15, 23, 42, 0.24) !important;
+  background: rgba(255, 255, 255, 0.98) !important;
+}
+
+.cs-jp-table thead th {
+  background-color: #f8fafc !important;
+  font-size: 0.74rem !important;
+  letter-spacing: 0.06em !important;
+  color: #64748b !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+
+.cs-jp-table tbody tr {
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.cs-jp-table tbody tr:hover {
+  background-color: #f8fbff !important;
+}
+
+.cs-jp-overview-table th,
+.cs-jp-overview-table td {
+  padding: 12px 10px !important;
+  font-size: 0.84rem !important;
+}
+
+.cs-jp-col-center {
+  text-align: center !important;
+}
+
+.cs-jp-col-right {
+  text-align: right !important;
+}
+
+.cs-jp-job-submeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 0.76rem;
+  color: #64748b;
+}
+
+.cs-jp-type-pill-sm {
+  padding: 2px 8px !important;
+  font-size: 0.7rem !important;
+}
+
+.cs-jp-salary-cell {
+  white-space: nowrap !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+}
+
+.cs-jp-type-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid rgba(59, 130, 246, 0.22);
+}
+
+.cs-jp-action-btn {
+  white-space: nowrap !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease !important;
+}
+
+.cs-jp-manage-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.cs-jp-manage-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  background: linear-gradient(90deg, #2563eb, #0ea5e9, #22c55e, #2563eb);
+  background-size: 200% 100%;
+  animation: csAccentFlow 5s linear infinite;
+}
+
+.cs-jp-search-wrap {
+  border-radius: 12px !important;
+  border: 1.5px solid #cbd5e1 !important;
+  background: #f8fafc !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease !important;
+}
+
+.cs-jp-search-wrap:focus-within {
+  background: #ffffff !important;
+  border-color: #2563eb !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14) !important;
+}
+
+.cs-jp-empty-state {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px 12px;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.cs-jp-empty-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  color: #2563eb;
+  box-shadow: 0 8px 18px -10px rgba(37, 99, 235, 0.35);
+}
+
+.cs-jp-action-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px -6px rgba(37, 99, 235, 0.35);
+}
+
+.cs-jp-feed-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  border-radius: 14px !important;
+  border: 1px solid rgba(226, 232, 240, 0.9) !important;
+  background: #ffffff !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease !important;
+}
+
+.cs-jp-feed-item:hover {
+  border-color: rgba(37, 99, 235, 0.38) !important;
+  background: #f8fbff !important;
+  box-shadow: 0 10px 22px -16px rgba(37, 99, 235, 0.35) !important;
+}
+
+.cs-jp-feed-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #ffffff;
+  background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+  box-shadow: 0 6px 14px -6px rgba(37, 99, 235, 0.55);
+}
+
+/* ============================================================================
+   11D. CHARGES & PAYMENT MODAL DECORATION
+   ============================================================================ */
+.cs-charges-modal-decorated {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(191, 219, 254, 0.9) !important;
+  box-shadow: 0 26px 56px -20px rgba(15, 23, 42, 0.35) !important;
+}
+
+.cs-charges-top-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #2563eb, #0ea5e9, #22c55e, #2563eb);
+  background-size: 200% 100%;
+  animation: csAccentFlow 5s linear infinite;
+}
+
+.cs-charges-plan-card {
+  border-radius: 14px !important;
+  border: 1.5px solid rgba(203, 213, 225, 0.85) !important;
+  background: #ffffff !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease !important;
+}
+
+.cs-charges-plan-card:hover {
+  border-color: rgba(37, 99, 235, 0.45) !important;
+  box-shadow: 0 10px 22px -14px rgba(37, 99, 235, 0.3) !important;
+}
+
+.cs-charges-plan-card.is-selected {
+  background: linear-gradient(135deg, #eff6ff 0%, #f0f9ff 100%) !important;
+  border-color: #2563eb !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14), 0 12px 24px -14px rgba(37, 99, 235, 0.35) !important;
+}
+
+.cs-charges-plan-card.is-unlimited {
+  border-style: dashed !important;
+}
+
+.cs-charges-plan-card.is-unlimited.is-selected {
+  border-style: solid !important;
+}
+
+.cs-charges-plan-jobs-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cs-charges-plan-check {
+  color: #2563eb;
+  flex-shrink: 0;
+}
+
+.cs-charges-payment-card {
+  border-radius: 16px !important;
+  border: 1.5px solid rgba(203, 213, 225, 0.85) !important;
+  background: #ffffff !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease !important;
+}
+
+.cs-charges-payment-icon-wrap {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #f1f5f9;
+  color: #334155;
+  margin-bottom: 4px;
+  transition: background 0.22s ease, color 0.22s ease, transform 0.22s ease;
+}
+
+.cs-charges-payment-card:hover .cs-charges-payment-icon-wrap,
+.cs-charges-payment-card.is-selected .cs-charges-payment-icon-wrap {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+  transform: scale(1.06);
+  box-shadow: 0 8px 16px -8px rgba(37, 99, 235, 0.6);
+}
+
+.cs-charges-payment-card.is-selected {
+  background: linear-gradient(135deg, #eff6ff 0%, #f0f9ff 100%) !important;
+  border-color: #2563eb !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14), 0 12px 24px -14px rgba(37, 99, 235, 0.32) !important;
+}
+
+.cs-charges-summary-bar {
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%) !important;
+  border: 1px solid rgba(191, 219, 254, 0.85) !important;
+  border-radius: 14px !important;
+}
+
+.cs-charges-submit-btn {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+  box-shadow: 0 12px 24px -10px rgba(37, 99, 235, 0.6) !important;
+}
+
+/* ============================================================================
+   11E. JOB SEEKER PROFILE & SKILLS FORM DECORATION
+   ============================================================================ */
+.cs-js-profile-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px !important;
+  border: 1px solid rgba(191, 219, 254, 0.9) !important;
+  box-shadow: 0 22px 48px -24px rgba(15, 23, 42, 0.25) !important;
+}
+
+.cs-js-profile-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #2563eb, #0ea5e9, #22c55e, #2563eb);
+  background-size: 200% 100%;
+  animation: csAccentFlow 5s linear infinite;
+}
+
+.cs-js-score-card {
+  background: linear-gradient(135deg, #eff6ff 0%, #f0f9ff 100%) !important;
+  border: 1px solid rgba(59, 130, 246, 0.28) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 8px 20px -12px rgba(37, 99, 235, 0.32) !important;
+}
+
+.cs-js-sparkle-pulse {
+  color: #2563eb;
+  animation: csShieldPulse 2.4s ease-in-out infinite;
+}
+
+.cs-js-score-fill {
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  background: linear-gradient(90deg, #2563eb, #0ea5e9) !important;
+}
+
+.cs-js-profile-recess {
+  border-radius: 16px !important;
+  background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%) !important;
+  border: 1px solid rgba(203, 213, 225, 0.72) !important;
+}
+
+.cs-js-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  transition: transform 0.2s ease;
+}
+
+.cs-js-input-wrap:focus-within {
+  transform: translateY(-1px);
+}
+
+.cs-js-input-icon {
+  position: absolute;
+  left: 13px;
+  width: 17px;
+  height: 17px;
+  color: #64748b;
+  pointer-events: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.cs-js-input-wrap:focus-within .cs-js-input-icon {
+  color: #2563eb;
+  transform: scale(1.08);
+}
+
+.cs-js-input-with-icon {
+  padding-left: 40px !important;
+  border-radius: 11px !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease !important;
+}
+
+.cs-js-input-with-icon:focus {
+  border-color: #2563eb !important;
+  box-shadow: 0 0 0 3.5px rgba(37, 99, 235, 0.14) !important;
+}
+
+.cs-js-resume-row {
+  border-radius: 16px !important;
+  border: 1.5px dashed rgba(59, 130, 246, 0.35) !important;
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%) !important;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease !important;
+}
+
+.cs-js-resume-row:hover {
+  border-color: #2563eb !important;
+  box-shadow: 0 10px 24px -16px rgba(37, 99, 235, 0.3) !important;
+}
+
+.cs-js-resume-icon {
+  background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%) !important;
+  color: #1d4ed8 !important;
+}
+
+.cs-js-choose-btn {
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.cs-js-choose-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px -8px rgba(37, 99, 235, 0.55) !important;
+}
+
+.cs-js-save-btn {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+  box-shadow: 0 12px 24px -10px rgba(37, 99, 235, 0.58) !important;
+}
+
+.cs-js-empty-box {
+  grid-column: 1 / -1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  gap: 14px !important;
+  padding: 44px 24px !important;
+  border-radius: 18px !important;
+  border: 1.5px dashed rgba(59, 130, 246, 0.32) !important;
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%) !important;
+}
+
+.cs-js-empty-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%);
+  color: #1d4ed8;
+  box-shadow: 0 10px 22px -10px rgba(37, 99, 235, 0.4);
+}
+
+.cs-js-empty-text {
+  margin: 0;
+  max-width: 420px;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.cs-js-empty-cta {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+  box-shadow: 0 12px 24px -10px rgba(37, 99, 235, 0.55) !important;
+}
+
+/* ============================================================================
+   11F. ADMIN DASHBOARD: ALL PAGES DECORATION & NEXT-LEVEL ANIMATIONS
+   ============================================================================ */
+@keyframes csAdminFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cs-admin-main > * {
+  animation: csAdminFadeSlide 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.cs-admin-topbar {
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  box-shadow: 0 6px 20px -14px rgba(15, 23, 42, 0.2) !important;
+}
+
+.cs-admin-header-search-input {
+  border-radius: 12px !important;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease !important;
+}
+
+.cs-admin-header-search-input:focus {
+  border-color: #2563eb !important;
+  box-shadow: 0 0 0 3.5px rgba(37, 99, 235, 0.14) !important;
+}
+
+.cs-admin-notif-btn,
+.cs-admin-lang-btn,
+.cs-admin-back-btn {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease !important;
+}
+
+.cs-admin-notif-btn:hover,
+.cs-admin-lang-btn:hover,
+.cs-admin-back-btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(37, 99, 235, 0.4) !important;
+  box-shadow: 0 8px 18px -12px rgba(37, 99, 235, 0.35) !important;
+}
+
+/* Admin Overview KPI Cards */
+.cs-admin-main .cs-dash-summary-grid > .cs-dash-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px !important;
+  border: 1px solid rgba(203, 213, 225, 0.82) !important;
+  box-shadow: 0 12px 28px -18px rgba(15, 23, 42, 0.22) !important;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.26s ease,
+              border-color 0.26s ease !important;
+}
+
+.cs-admin-main .cs-dash-summary-grid > .cs-dash-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+}
+
+.cs-admin-main .cs-dash-summary-grid > .cs-dash-card:nth-child(1)::before {
+  background: linear-gradient(90deg, #2563eb, #38bdf8);
+}
+
+.cs-admin-main .cs-dash-summary-grid > .cs-dash-card:nth-child(2)::before {
+  background: linear-gradient(90deg, #4f46e5, #818cf8);
+}
+
+.cs-admin-main .cs-dash-summary-grid > .cs-dash-card:nth-child(3)::before {
+  background: linear-gradient(90deg, #10b981, #34d399);
+}
+
+.cs-admin-main .cs-dash-summary-grid > .cs-dash-card:nth-child(4)::before {
+  background: linear-gradient(90deg, #f59e0b, #fbbf24);
+}
+
+.cs-admin-main .cs-dash-summary-grid > .cs-dash-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(37, 99, 235, 0.45) !important;
+  box-shadow: 0 18px 36px -18px rgba(37, 99, 235, 0.28) !important;
+}
+
+/* Admin Panels & Table Cards */
+.cs-admin-main .cs-dash-panel,
+.cs-admin-main .cs-dash-table-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px !important;
+  border: 1px solid rgba(203, 213, 225, 0.82) !important;
+  box-shadow: 0 16px 36px -22px rgba(15, 23, 42, 0.22) !important;
+}
+
+.cs-admin-main .cs-dash-panel::before,
+.cs-admin-main .cs-dash-table-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  background: linear-gradient(90deg, #2563eb, #0ea5e9, #22c55e, #2563eb);
+  background-size: 200% 100%;
+  animation: csAccentFlow 5s linear infinite;
+}
+
+/* Admin Categories Cards (fix clipping + hover animations) */
+.cs-admin-cat-card {
+  border-radius: 15px !important;
+  border: 1.5px solid rgba(203, 213, 225, 0.82) !important;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.25s ease,
+              box-shadow 0.25s ease,
+              background-color 0.25s ease !important;
+}
+
+.cs-admin-cat-card-left {
+  min-width: 0;
+  flex: 1;
+}
+
+.cs-admin-cat-name {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: unset !important;
+  line-height: 1.25 !important;
+  font-size: 0.86rem !important;
+}
+
+.cs-admin-cat-badge {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.cs-admin-cat-icon-box {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.25s ease,
+              color 0.25s ease !important;
+}
+
+.cs-admin-cat-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(37, 99, 235, 0.48) !important;
+  box-shadow: 0 14px 28px -18px rgba(37, 99, 235, 0.32) !important;
+}
+
+.cs-admin-cat-card:hover .cs-admin-cat-icon-box,
+.cs-admin-cat-card.is-active .cs-admin-cat-icon-box {
+  transform: scale(1.08) rotate(-4deg);
+  background: linear-gradient(135deg, #2563eb, #1d4ed8) !important;
+  color: #ffffff !important;
+}
+
+.cs-admin-cat-card.is-active {
+  background: linear-gradient(135deg, #eff6ff 0%, #f0f9ff 100%) !important;
+  border-color: #2563eb !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14) !important;
+}
+
+/* Admin Tables & Filter Controls */
+.cs-admin-main .cs-dash-table thead th {
+  background-color: #f8fafc !important;
+  font-size: 0.74rem !important;
+  letter-spacing: 0.06em !important;
+  color: #64748b !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+
+.cs-admin-main .cs-dash-table tbody tr {
+  transition: background-color 0.2s ease !important;
+}
+
+.cs-admin-main .cs-dash-table tbody tr:hover {
+  background-color: #f8fbff !important;
+}
+
+.cs-admin-main .cs-dash-table-search-input,
+.cs-admin-main input[type='text'] {
+  border-radius: 12px !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.cs-admin-main .cs-dash-table-search-input:focus,
+.cs-admin-main input[type='text']:focus {
+  border-color: #2563eb !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14) !important;
+}
+
+.cs-admin-main .cs-dash-action-remove,
+.cs-admin-main .cs-dash-btn-primary {
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.cs-admin-main .cs-dash-action-remove:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px -6px rgba(225, 29, 72, 0.4);
+}
+
+.cs-admin-main .cs-dash-btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px -10px rgba(37, 99, 235, 0.65) !important;
+}
+
+.cs-admin-sidebar-add {
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, 0.16) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  color: #ffffff !important;
+  transition: transform 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease !important;
+}
+
+.cs-admin-sidebar-add:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.26) !important;
+  box-shadow: 0 10px 20px -12px rgba(15, 23, 42, 0.45) !important;
+}
+
+/* ============================================================================
+   11B. PER-SECTION MULTI-THEME SYSTEM (DISTINCT THEME PER SECTION)
+   ============================================================================ */
+.cs-scroll-progress {
+  background: linear-gradient(90deg, #2563eb 0%, #06b6d4 25%, #10b981 50%, #f59e0b 75%, #8b5cf6 100%) !important;
+  height: 3.5px !important;
+}
+
+/* 1. Stats Section — Multi-Spectrum KPI Theme */
+.stats-section {
+  background: linear-gradient(135deg, #f0f9ff 0%, #ecfdf5 50%, #fefce8 100%) !important;
+  border-top: 1px solid #e0f2fe !important;
+  border-bottom: 1px solid #dcfce7 !important;
+}
+
+.stats-section .stat-card:nth-child(1) {
+  border-top: 4px solid #2563eb !important;
+  background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%) !important;
+  box-shadow: 0 12px 26px -14px rgba(37, 99, 235, 0.35) !important;
+}
+.stats-section .stat-card:nth-child(1) .stat-icon,
+.stats-section .stat-card:nth-child(1) h3 { color: #1d4ed8 !important; }
+
+.stats-section .stat-card:nth-child(2) {
+  border-top: 4px solid #10b981 !important;
+  background: linear-gradient(180deg, #ffffff 0%, #ecfdf5 100%) !important;
+  box-shadow: 0 12px 26px -14px rgba(16, 185, 129, 0.35) !important;
+}
+.stats-section .stat-card:nth-child(2) .stat-icon,
+.stats-section .stat-card:nth-child(2) h3 { color: #059669 !important; }
+
+.stats-section .stat-card:nth-child(3) {
+  border-top: 4px solid #f59e0b !important;
+  background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%) !important;
+  box-shadow: 0 12px 26px -14px rgba(245, 158, 11, 0.35) !important;
+}
+.stats-section .stat-card:nth-child(3) .stat-icon,
+.stats-section .stat-card:nth-child(3) h3 { color: #d97706 !important; }
+
+.stats-section .stat-card:nth-child(4) {
+  border-top: 4px solid #8b5cf6 !important;
+  background: linear-gradient(180deg, #ffffff 0%, #f5f3ff 100%) !important;
+  box-shadow: 0 12px 26px -14px rgba(139, 92, 246, 0.35) !important;
+}
+.stats-section .stat-card:nth-child(4) .stat-icon,
+.stats-section .stat-card:nth-child(4) h3 { color: #7c3aed !important; }
+
+/* 2. About Section — Indigo & Teal Trust Theme */
+.about-section {
+  background: linear-gradient(135deg, #eef2ff 0%, #f0fdfa 55%, #ffffff 100%) !important;
+}
+.about-section .section-badge,
+.about-section .about-badge {
+  background: linear-gradient(135deg, #e0e7ff 0%, #ccfbf1 100%) !important;
+  color: #3730a3 !important;
+  border: 1px solid #c7d2fe !important;
+}
+.about-section h2,
+.about-section .section-title { color: #1e1b4b !important; }
+.about-section .about-highlight,
+.about-section .about-feature-icon { color: #0d9488 !important; }
+
+/* 3. Live Jobs Section — Ocean Blue & Emerald Opportunity Theme */
+.jobs-section {
+  background: linear-gradient(180deg, #f0f9ff 0%, #f8fafc 60%, #ffffff 100%) !important;
+}
+.jobs-section .section-badge {
+  background: linear-gradient(135deg, #dbeafe 0%, #d1fae5 100%) !important;
+  color: #0369a1 !important;
+  border: 1px solid #bae6fd !important;
+}
+.jobs-section .job-card {
+  border: 1px solid #bae6fd !important;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fcff 100%) !important;
+}
+.jobs-section .job-card:hover {
+  border-color: #0284c7 !important;
+  box-shadow: 0 18px 34px -16px rgba(2, 132, 199, 0.28) !important;
+}
+.jobs-section .job-verified-badge,
+.jobs-section .badge-verified {
+  background: #dcfce7 !important;
+  color: #15803d !important;
+  border-color: #86efac !important;
+}
+.jobs-section .job-apply-btn,
+.jobs-section .btn-apply {
+  background: linear-gradient(135deg, #0284c7 0%, #0d9488 100%) !important;
+  color: #ffffff !important;
+}
+
+/* 4. Featured Companies Section — Royal Violet & Indigo Corporate Theme */
+.cs-featured-section,
+.cs-companies-section {
+  background: linear-gradient(135deg, #f5f3ff 0%, #eef2ff 55%, #ffffff 100%) !important;
+}
+.cs-featured-section .section-badge,
+.cs-companies-section .section-badge {
+  background: linear-gradient(135deg, #ede9fe 0%, #e0e7ff 100%) !important;
+  color: #6d28d9 !important;
+  border: 1px solid #ddd6fe !important;
+}
+.cs-featured-section .cs-featured-card {
+  border: 1px solid #ddd6fe !important;
+  background: linear-gradient(180deg, #ffffff 0%, #faf5ff 100%) !important;
+}
+.cs-featured-section .cs-featured-card:hover {
+  border-color: #8b5cf6 !important;
+  box-shadow: 0 16px 32px -14px rgba(109, 40, 217, 0.26) !important;
+}
+
+/* 5. Categories Section — Multi-Color Industry Cards */
+.cs-categories-section {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 50%, #f0f9ff 100%) !important;
+}
+.cs-categories-section .cs-cat-card:nth-child(8n + 1) {
+  border-top: 4px solid #2563eb !important;
+  background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%) !important;
+}
+.cs-categories-section .cs-cat-card:nth-child(8n + 1) .cs-cat-count-pill { background: #dbeafe !important; color: #1d4ed8 !important; }
+
+.cs-categories-section .cs-cat-card:nth-child(8n + 2) {
+  border-top: 4px solid #4f46e5 !important;
+  background: linear-gradient(180deg, #ffffff 0%, #eef2ff 100%) !important;
+}
+.cs-categories-section .cs-cat-card:nth-child(8n + 2) .cs-cat-count-pill { background: #e0e7ff !important; color: #4338ca !important; }
+
+.cs-categories-section .cs-cat-card:nth-child(8n + 3) {
+  border-top: 4px solid #f59e0b !important;
+  background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%) !important;
+}
+.cs-categories-section .cs-cat-card:nth-child(8n + 3) .cs-cat-count-pill { background: #fef3c7 !important; color: #b45309 !important; }
+
+.cs-categories-section .cs-cat-card:nth-child(8n + 4) {
+  border-top: 4px solid #06b6d4 !important;
+  background: linear-gradient(180deg, #ffffff 0%, #ecfeff 100%) !important;
+}
+.cs-categories-section .cs-cat-card:nth-child(8n + 4) .cs-cat-count-pill { background: #cffafe !important; color: #0e7490 !important; }
+
+.cs-categories-section .cs-cat-card:nth-child(8n + 5) {
+  border-top: 4px solid #0d9488 !important;
+  background: linear-gradient(180deg, #ffffff 0%, #f0fdfa 100%) !important;
+}
+.cs-categories-section .cs-cat-card:nth-child(8n + 5) .cs-cat-count-pill { background: #ccfbf1 !important; color: #0f766e !important; }
+
+.cs-categories-section .cs-cat-card:nth-child(8n + 6) {
+  border-top: 4px solid #10b981 !important;
+  background: linear-gradient(180deg, #ffffff 0%, #ecfdf5 100%) !important;
+}
+.cs-categories-section .cs-cat-card:nth-child(8n + 6) .cs-cat-count-pill { background: #d1fae5 !important; color: #047857 !important; }
+
+.cs-categories-section .cs-cat-card:nth-child(8n + 7) {
+  border-top: 4px solid #f43f5e !important;
+  background: linear-gradient(180deg, #ffffff 0%, #fff1f2 100%) !important;
+}
+.cs-categories-section .cs-cat-card:nth-child(8n + 7) .cs-cat-count-pill { background: #ffe4e6 !important; color: #be123c !important; }
+
+.cs-categories-section .cs-cat-card:nth-child(8n + 8) {
+  border-top: 4px solid #ec4899 !important;
+  background: linear-gradient(180deg, #ffffff 0%, #fdf2f8 100%) !important;
+}
+.cs-categories-section .cs-cat-card:nth-child(8n + 8) .cs-cat-count-pill { background: #fce7f3 !important; color: #be185d !important; }
+
+/* 6. How It Works Section — Warm Amber & Sunset Orange Theme */
+.cs-how-section {
+  background: linear-gradient(135deg, #fffbeb 0%, #fff7ed 55%, #ffffff 100%) !important;
+}
+.cs-how-section .section-badge {
+  background: linear-gradient(135deg, #fef3c7 0%, #ffedd5 100%) !important;
+  color: #b45309 !important;
+  border: 1px solid #fde68a !important;
+}
+.cs-how-section .cs-how-step-num,
+.cs-how-section .cs-step-badge {
+  background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%) !important;
+  color: #ffffff !important;
+}
+.cs-how-section .cs-how-card,
+.cs-how-section .how-step-card {
+  border: 1px solid #fed7aa !important;
+  background: linear-gradient(180deg, #ffffff 0%, #fffaf0 100%) !important;
+}
+
+/* 7. Employer CTA Banner — Rich Indigo-Purple Gradient Theme */
+.cs-employer-cta-box {
+  background: linear-gradient(135deg, #1e1b4b 0%, #4338ca 52%, #0284c7 100%) !important;
+  border: 1px solid rgba(199, 210, 254, 0.3) !important;
+}
+.cs-employer-cta-badge {
+  background: rgba(251, 191, 36, 0.2) !important;
+  color: #fde68a !important;
+  border: 1px solid rgba(251, 191, 36, 0.4) !important;
+}
+.cs-employer-cta-btn {
+  background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%) !important;
+  color: #ffffff !important;
+}
+
+/* 8. Maharashtra Hubs Section — Emerald Forest & Jade Theme */
+.cs-hubs-section {
+  background: linear-gradient(135deg, #ecfdf5 0%, #f0fdfa 58%, #ffffff 100%) !important;
+}
+.cs-hubs-section .section-badge {
+  background: linear-gradient(135deg, #d1fae5 0%, #ccfbf1 100%) !important;
+  color: #047857 !important;
+  border: 1px solid #a7f3d0 !important;
+}
+.cs-hubs-section .cs-hub-card {
+  border-left: 4px solid #10b981 !important;
+  background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%) !important;
+}
+.cs-hubs-section .cs-hub-card:hover {
+  box-shadow: 0 16px 30px -14px rgba(5, 150, 105, 0.28) !important;
+}
+
+/* 9. FAQ Section — Plum & Rose Slate Theme */
+.cs-faq-section {
+  background: linear-gradient(135deg, #faf5ff 0%, #fdf2f8 50%, #ffffff 100%) !important;
+}
+.cs-faq-section .section-badge {
+  background: linear-gradient(135deg, #f3e8ff 0%, #fce7f3 100%) !important;
+  color: #7e22ce !important;
+  border: 1px solid #e9d5ff !important;
+}
+.cs-faq-section .cs-faq-item[data-open='true'],
+.cs-faq-section .cs-faq-item.open {
+  border-color: #c084fc !important;
+  box-shadow: 0 12px 26px -12px rgba(147, 51, 234, 0.25) !important;
+}
+
+/* 10. Contact Section — Deep Cyan & Aqua Theme */
+#contact-section {
+  background: linear-gradient(135deg, #ecfeff 0%, #eff6ff 60%, #ffffff 100%) !important;
+}
+#contact-section .section-badge {
+  background: linear-gradient(135deg, #cffafe 0%, #dbeafe 100%) !important;
+  color: #0e7490 !important;
+  border: 1px solid #a5f3fc !important;
+}
+#contact-section button[type='submit'] {
+  background: linear-gradient(135deg, #0891b2 0%, #2563eb 100%) !important;
+}
+
+/* 11. Footer — Midnight Indigo & Gold/Cyan Dark Theme */
+.footer,
+#footer-contact {
+  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #172554 100%) !important;
+  color: #e2e8f0 !important;
+}
+.footer h4,
+#footer-contact h4 {
+  color: #fbbf24 !important;
+}
+.footer a:hover,
+#footer-contact a:hover {
+  color: #38bdf8 !important;
+}
+
+/* 12. Neat Page-Wide Card & Section Decorations */
+.aim-card {
+  border-top: 4px solid #f59e0b !important;
+  background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%) !important;
+  cursor: pointer;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+.aim-card:hover,
+.aim-card:focus-visible {
+  box-shadow: 0 16px 32px -14px rgba(245, 158, 11, 0.35) !important;
+  outline: none;
+}
+.aim-card .circle-icon {
+  background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%) !important;
+  border-color: #fed7aa !important;
+}
+.aim-card .circle-icon svg {
+  color: #ffffff !important;
+}
+
+.mission-card {
+  border-top: 4px solid #10b981 !important;
+  background: linear-gradient(180deg, #ffffff 0%, #ecfdf5 100%) !important;
+  cursor: pointer;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+.mission-card:hover,
+.mission-card:focus-visible {
+  box-shadow: 0 16px 32px -14px rgba(16, 185, 129, 0.35) !important;
+  outline: none;
+}
+.mission-card .circle-icon {
+  background: linear-gradient(135deg, #10b981 0%, #0d9488 100%) !important;
+  border-color: #a7f3d0 !important;
+}
+.mission-card .circle-icon svg {
+  color: #ffffff !important;
+}
+
+.pillar-item:nth-child(1) {
+  border-top: 3px solid #2563eb !important;
+}
+.pillar-item:nth-child(1) .pillar-icon-box {
+  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%) !important;
+  color: #1d4ed8 !important;
+}
+
+.pillar-item:nth-child(2) {
+  border-top: 3px solid #10b981 !important;
+}
+.pillar-item:nth-child(2) .pillar-icon-box {
+  background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%) !important;
+  color: #047857 !important;
+}
+
+.pillar-item:nth-child(3) {
+  border-top: 3px solid #8b5cf6 !important;
+}
+.pillar-item:nth-child(3) .pillar-icon-box {
+  background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%) !important;
+  color: #6d28d9 !important;
+}
+
+/* 13. Extra Multi-Color & Multi-Theme Enhancements Across Remaining Sections */
+.navbar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.5px;
+  background: linear-gradient(90deg, #2563eb 0%, #06b6d4 25%, #10b981 50%, #f59e0b 75%, #8b5cf6 100%);
+  opacity: 0.85;
+}
+
+/* Hero Quick-Filter Chips — Multi-Color Accents */
+.hero-chip-btn:nth-child(4n + 1) {
+  border-color: rgba(14, 165, 233, 0.42) !important;
+  background: rgba(224, 242, 254, 0.92) !important;
+  color: #0369a1 !important;
+}
+.hero-chip-btn:nth-child(4n + 1):hover {
+  background: #0284c7 !important;
+  border-color: #0284c7 !important;
+  color: #ffffff !important;
+}
+.hero-chip-btn:nth-child(4n + 2) {
+  border-color: rgba(16, 185, 129, 0.42) !important;
+  background: rgba(209, 250, 229, 0.92) !important;
+  color: #047857 !important;
+}
+.hero-chip-btn:nth-child(4n + 2):hover {
+  background: #059669 !important;
+  border-color: #059669 !important;
+  color: #ffffff !important;
+}
+.hero-chip-btn:nth-child(4n + 3) {
+  border-color: rgba(245, 158, 11, 0.45) !important;
+  background: rgba(254, 243, 199, 0.92) !important;
+  color: #b45309 !important;
+}
+.hero-chip-btn:nth-child(4n + 3):hover {
+  background: #d97706 !important;
+  border-color: #d97706 !important;
+  color: #ffffff !important;
+}
+.hero-chip-btn:nth-child(4n + 4) {
+  border-color: rgba(139, 92, 246, 0.42) !important;
+  background: rgba(237, 233, 254, 0.92) !important;
+  color: #6d28d9 !important;
+}
+.hero-chip-btn:nth-child(4n + 4):hover {
+  background: #7c3aed !important;
+  border-color: #7c3aed !important;
+  color: #ffffff !important;
+}
+
+/* How It Works — Distinct Theme per Step Card (01 Blue, 02 Emerald, 03 Amber) */
+.cs-steps-grid .cs-step-card:nth-child(1)::before {
+  background: linear-gradient(90deg, #2563eb, #38bdf8) !important;
+}
+.cs-steps-grid .cs-step-card:nth-child(1) .cs-step-num {
+  color: #2563eb !important;
+}
+.cs-steps-grid .cs-step-card:nth-child(1) .cs-step-icon {
+  background: linear-gradient(135deg, #eff6ff, #dbeafe) !important;
+  color: #1d4ed8 !important;
+  border-color: rgba(37, 99, 235, 0.25) !important;
+}
+
+.cs-steps-grid .cs-step-card:nth-child(2)::before {
+  background: linear-gradient(90deg, #10b981, #2dd4bf) !important;
+}
+.cs-steps-grid .cs-step-card:nth-child(2) .cs-step-num {
+  color: #059669 !important;
+}
+.cs-steps-grid .cs-step-card:nth-child(2) .cs-step-icon {
+  background: linear-gradient(135deg, #ecfdf5, #d1fae5) !important;
+  color: #047857 !important;
+  border-color: rgba(16, 185, 129, 0.28) !important;
+}
+
+.cs-steps-grid .cs-step-card:nth-child(3)::before {
+  background: linear-gradient(90deg, #f59e0b, #fb7185) !important;
+}
+.cs-steps-grid .cs-step-card:nth-child(3) .cs-step-num {
+  color: #d97706 !important;
+}
+.cs-steps-grid .cs-step-card:nth-child(3) .cs-step-icon {
+  background: linear-gradient(135deg, #fffbeb, #fef3c7) !important;
+  color: #b45309 !important;
+  border-color: rgba(245, 158, 11, 0.3) !important;
+}
+
+/* Maharashtra Hubs — Distinct City Accent Colors */
+.cs-hubs-grid .cs-hub-card:nth-child(6n + 1) { border-left: 4px solid #2563eb !important; }
+.cs-hubs-grid .cs-hub-card:nth-child(6n + 2) { border-left: 4px solid #4f46e5 !important; }
+.cs-hubs-grid .cs-hub-card:nth-child(6n + 3) { border-left: 4px solid #10b981 !important; }
+.cs-hubs-grid .cs-hub-card:nth-child(6n + 4) { border-left: 4px solid #f59e0b !important; }
+.cs-hubs-grid .cs-hub-card:nth-child(6n + 5) { border-left: 4px solid #06b6d4 !important; }
+.cs-hubs-grid .cs-hub-card:nth-child(6n + 6) { border-left: 4px solid #8b5cf6 !important; }
+
+/* FAQ Items — Subtle Multi-Color Left Accents */
+.cs-faq-item:nth-child(5n + 1) { border-left: 3px solid #8b5cf6 !important; }
+.cs-faq-item:nth-child(5n + 2) { border-left: 3px solid #2563eb !important; }
+.cs-faq-item:nth-child(5n + 3) { border-left: 3px solid #10b981 !important; }
+.cs-faq-item:nth-child(5n + 4) { border-left: 3px solid #f59e0b !important; }
+.cs-faq-item:nth-child(5n + 5) { border-left: 3px solid #ec4899 !important; }
+
+/* Job Cards — Subtle Alternating Top Accent Bars */
+.jobs-section .job-card:nth-child(4n + 1),
+.jobs-section .job-clean-card:nth-child(4n + 1) { border-top: 3px solid #2563eb !important; }
+.jobs-section .job-card:nth-child(4n + 2),
+.jobs-section .job-clean-card:nth-child(4n + 2) { border-top: 3px solid #10b981 !important; }
+.jobs-section .job-card:nth-child(4n + 3),
+.jobs-section .job-clean-card:nth-child(4n + 3) { border-top: 3px solid #0ea5e9 !important; }
+.jobs-section .job-card:nth-child(4n + 4),
+.jobs-section .job-clean-card:nth-child(4n + 4) { border-top: 3px solid #8b5cf6 !important; }
+
+/* ============================================================================
+   14. MOBILE RESPONSIVE POLISH (<= 768px & <= 480px)
+   ============================================================================ */
+@media (max-width: 768px) {
+  html,
+  body,
+  #root,
+  .cs-main-content {
+    overflow-x: hidden;
+  }
+
+  .hero-section {
+    padding: 24px 14px 28px !important;
+  }
+
+  .hero-chip-btn {
+    font-size: 0.76rem !important;
+    padding: 6px 11px !important;
+    border-radius: 999px !important;
+  }
+
+  .about-section {
+    padding: 24px 14px !important;
+  }
+
+  .about-card {
+    padding: 18px 14px !important;
+    border-radius: 18px !important;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+  }
+
+  .pillars-strip {
+    gap: 8px !important;
+  }
+
+  .pillar-item {
+    padding: 11px 8px !important;
+    border-radius: 12px !important;
+  }
+
+  .pillar-label {
+    font-size: 0.75rem !important;
+  }
+
+  .cs-categories-marquee-set .cs-cat-card {
+    flex: 0 0 205px !important;
+    width: 205px !important;
+    padding: 11px 12px !important;
+  }
+
+  .cs-steps-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  .cs-hubs-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  .cs-hub-card {
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    padding: 10px 6px !important;
+    gap: 5px !important;
+    border-radius: 12px !important;
+  }
+
+  .cs-hub-icon {
+    width: 28px !important;
+    height: 28px !important;
+    border-radius: 8px !important;
+  }
+
+  .cs-hub-name {
+    font-size: 0.8rem !important;
+    line-height: 1.2 !important;
+  }
+
+  .cs-hub-sub {
+    font-size: 0.63rem !important;
+    line-height: 1.25 !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+  }
+
+  .cs-hub-count {
+    font-size: 0.64rem !important;
+    padding: 2px 7px !important;
+    white-space: nowrap !important;
+  }
+
+  .cs-step-card {
+    padding: 14px 16px !important;
+  }
+
+  .cs-step-connector {
+    display: none !important;
+  }
+
+  .cs-employer-cta-box {
+    padding: 20px 16px !important;
+    border-radius: 18px !important;
+  }
+
+  .modal-box,
+  .cs-apply-modal {
+    width: 94% !important;
+    max-height: 90vh !important;
+    overflow-y: auto !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .stats-section .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  .stats-section .stat-card {
+    padding: 14px 10px !important;
+    border-radius: 14px !important;
+  }
+
+  .aim-mission-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  .aim-card,
+  .mission-card {
+    padding: 16px 14px !important;
+    border-radius: 16px !important;
+  }
+
+  .cs-footer-contact-form {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ============================================================================
+   15. CUSTOM SVG GRAPHICS, FLOATING ILLUSTRATIONS & WAVE DIVIDERS
+   ============================================================================ */
+.hero-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.cs-hero-graphics {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.cs-hero-mesh-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.9;
+}
+
+@keyframes csPulseNode {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 1;
+  }
+}
+
+.cs-svg-nodes circle,
+.cs-hub-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: csPulseNode 3.2s ease-in-out infinite;
+}
+
+.cs-float-badge {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 14px 32px -12px rgba(15, 23, 42, 0.28);
+  z-index: 3;
+}
+
+.cs-float-badge-left {
+  left: 32px;
+  bottom: 34px;
+}
+
+.cs-float-badge-right {
+  right: 32px;
+  top: 34px;
+}
+
+.cs-float-title {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.2;
+}
+
+.cs-float-sub {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.cs-wave-divider {
+  width: 100%;
+  line-height: 0;
+  overflow: hidden;
+  background: #ecfdf5;
+}
+
+.cs-wave-divider svg {
+  display: block;
+  width: 100%;
+  height: 36px;
+}
+
+.cs-wave-divider.is-flipped {
+  transform: rotate(180deg);
+}
+
+.cs-hubs-graphic-wrap {
+  max-width: 560px;
+  margin: 0 auto 22px;
+  padding: 0 12px;
+}
+
+.cs-hubs-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 12px 24px rgba(16, 185, 129, 0.12));
+}
+
+@media (max-width: 1100px) {
+  .cs-float-badge {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .cs-wave-divider svg {
+    height: 22px;
+  }
+
+  .cs-hubs-graphic-wrap {
+    margin-bottom: 14px;
+  }
+}
+
+.cs-charges-modal-decorated {
+  max-height: 92vh !important;
+  overflow-y: auto !important;
+}
+
+.cs-charges-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.cs-charges-open-form-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1.5px solid #10b981;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  box-shadow: 0 8px 20px -8px rgba(16, 185, 129, 0.45);
+}
+
+@media (max-width: 560px) {
+  .cs-charges-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Sidebar Page Left-Corner Notification Icon Badge (All 3 Panels) */
+.cs-nav-notif-badge {
+  position: relative;
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(186, 230, 253, 0.28);
+  color: #bae6fd;
+  flex-shrink: 0;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.cs-nav-notif-badge::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 6px rgba(52, 211, 153, 0.85);
+}
+
+.cs-nav-notif-icon {
+  width: 12px;
+  height: 12px;
+}
+
+.cs-dash-nav-item:hover .cs-nav-notif-badge,
+.cs-dash-nav-item.is-active .cs-nav-notif-badge {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+  transform: scale(1.06);
+}
+
+.cs-dash-nav-item.is-active .cs-nav-notif-badge::after {
+  background: #fbbf24;
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.9);
+}
+
+/* ============================================================================
+   12. ACCESSIBILITY: REDUCED MOTION
+   ============================================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
